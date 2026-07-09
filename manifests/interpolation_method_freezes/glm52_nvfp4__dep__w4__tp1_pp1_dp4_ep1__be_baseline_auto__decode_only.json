@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "status": "superseded_before_validation_artifact_access",
+  "superseded_reason": "the three-bucket capacity probe overestimated KV capacity relative to the eleven-bucket collection engine",
+  "frozen_at_utc": "2026-07-07T05:49:25Z",
+  "candidate_id": "glm52_nvfp4__dep__w4__tp1_pp1_dp4_ep1__be_baseline_auto",
+  "phase_scope": "decode_only",
+  "sampler": "anchors_halton_workload_maximin",
+  "predictor": "workload_log_latency_local_quadratic12",
+  "predictor_contract": {
+    "neighbor_count": 12,
+    "coordinate": [
+      "normalized_log_batch",
+      "normalized_log_length",
+      "normalized_log_batch_times_length"
+    ],
+    "fit": "target_centered_quadratic_log_latency",
+    "weight": "inverse_euclidean_distance",
+    "non_intercept_ridge": 0.001,
+    "latency_labels_used_for_selection_or_freeze": false
+  },
+  "acceptance": {
+    "mape_pct_lt": 10.0,
+    "p95_ape_pct_lt": 30.0,
+    "median_ape_is_diagnostic_only": true,
+    "minimum_heldout_decode": 32
+  },
+  "sources": {
+    "analysis": {
+      "path": "src/fpm_campaign/analysis.py",
+      "sha256": "b326649239e4409498d2306700ae409a2510a4c868b39921fa7e101808944e1f"
+    },
+    "capacity_repaired_training": {
+      "path": "derived/glm52_nvfp4__dep__w4__tp1_pp1_dp4_ep1__be_baseline_auto/decode_capacity/attempt-2/decode_capacity_sparse_48.json",
+      "sha256": "500545009bb2dcc188f8e8ff7f66c84d37e66d2ac3432fc42bc6772148b64efb"
+    },
+    "capacity_eligible_heldout_coordinates": {
+      "path": "derived/glm52_nvfp4__dep__w4__tp1_pp1_dp4_ep1__be_baseline_auto/decode_capacity/attempt-2/decode_capacity_heldout_101.json",
+      "sha256": "3176b18133c2accacce54bd6d25ab095f87cd1afa953cd7cd22043363cb146aa"
+    }
+  },
+  "validation_label_access_at_freeze": "none; decode held-out run had not been launched"
+}

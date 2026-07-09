@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "selection_policy": "one_backend_axis_at_a_time",
+  "variants": [
+    {
+      "id": "baseline_auto",
+      "axis": "baseline",
+      "applicable_modes": ["tp", "tep", "dep", "pp"],
+      "runtime_args": [],
+      "expected_markers": [
+        "Using FLASHINFER_MLA_SPARSE attention backend",
+        "Using FLASH_ATTN MLA prefill backend"
+      ],
+      "forbidden_markers": [],
+      "static_status": "eligible_for_runtime_probe"
+    },
+    {
+      "id": "prefill_flash_attn_fa2",
+      "axis": "prefill_attention",
+      "applicable_modes": ["tp", "tep", "dep", "pp"],
+      "runtime_args": ["--attention-config", "{\"mla_prefill_backend\":\"FLASH_ATTN\",\"flash_attn_version\":2}"],
+      "expected_markers": ["Using FLASH_ATTN MLA prefill backend"],
+      "forbidden_markers": ["defaulting to FA version"],
+      "static_status": "eligible_for_runtime_probe"
+    },
+    {
+      "id": "prefill_flashinfer",
+      "axis": "prefill_attention",
+      "applicable_modes": ["tp", "tep", "dep", "pp"],
+      "runtime_args": ["--attention-config", "{\"mla_prefill_backend\":\"FLASHINFER\"}"],
+      "expected_markers": ["Using FLASHINFER MLA prefill backend"],
+      "forbidden_markers": ["Using FLASH_ATTN MLA prefill backend"],
+      "static_status": "eligible_for_runtime_probe"
+    },
+    {
+      "id": "prefill_trtllm_ragged",
+      "axis": "prefill_attention",
+      "applicable_modes": ["tp", "tep", "dep", "pp"],
+      "runtime_args": ["--attention-config", "{\"mla_prefill_backend\":\"TRTLLM_RAGGED\"}"],
+      "expected_markers": ["Using TRTLLM_RAGGED MLA prefill backend"],
+      "forbidden_markers": ["Using FLASH_ATTN MLA prefill backend"],
+      "static_status": "eligible_for_runtime_probe"
+    },
+    {
+      "id": "prefill_tokenspeed_mla",
+      "axis": "prefill_attention",
+      "applicable_modes": ["tp", "tep", "dep", "pp"],
+      "runtime_args": ["--attention-config", "{\"mla_prefill_backend\":\"TOKENSPEED_MLA\"}"],
+      "expected_markers": ["Using TOKENSPEED_MLA MLA prefill backend"],
+      "forbidden_markers": ["Using FLASH_ATTN MLA prefill backend"],
+      "static_status": "eligible_for_runtime_probe",
+      "static_evidence": "tokenspeed-mla 0.1.2 is installed in the pinned image"
+    },
+    {
+      "id": "decode_flashinfer_mla_sparse_explicit",
+      "axis": "decode_attention",
+      "applicable_modes": ["tp", "tep", "dep", "pp"],
+      "runtime_args": ["--attention-backend", "FLASHINFER_MLA_SPARSE"],
+      "expected_markers": ["Using FLASHINFER_MLA_SPARSE attention backend"],
+      "forbidden_markers": [],
+      "static_status": "eligible_for_runtime_probe"
+    },
+    {
+      "id": "decode_flashmla_sparse",
+      "axis": "decode_attention",
+      "applicable_modes": ["tp", "tep", "dep", "pp"],
+      "runtime_args": ["--attention-backend", "FLASHMLA_SPARSE"],
+      "expected_markers": ["Using FLASHMLA_SPARSE attention backend"],
+      "forbidden_markers": ["Using FLASHINFER_MLA_SPARSE attention backend"],
+      "static_status": "eligible_for_runtime_probe"
+    },
+    {
+      "id": "moe_flashinfer_trtllm_explicit",
+      "axis": "moe",
+      "applicable_modes": ["tp", "tep", "dep", "pp"],
+      "applicable_precisions": ["NVFP4"],
+      "runtime_args": ["--moe-backend", "flashinfer_trtllm"],
+      "expected_markers": ["Using 'FLASHINFER_TRTLLM' NvFp4 MoE backend"],
+      "forbidden_markers": [],
+      "static_status": "eligible_for_runtime_probe"
+    },
+    {
+      "id": "moe_flashinfer_cutlass",
+      "axis": "moe",
+      "applicable_modes": ["tp", "tep", "dep", "pp"],
+      "applicable_precisions": ["NVFP4"],
+      "runtime_args": ["--moe-backend", "flashinfer_cutlass"],
+      "expected_markers": ["Using 'FLASHINFER_CUTLASS' NvFp4 MoE backend"],
+      "forbidden_markers": ["Using 'FLASHINFER_TRTLLM' NvFp4 MoE backend"],
+      "static_status": "eligible_for_runtime_probe"
+    },
+    {
+      "id": "moe_marlin",
+      "axis": "moe",
+      "applicable_modes": ["tp", "tep", "dep", "pp"],
+      "applicable_precisions": ["NVFP4"],
+      "runtime_args": ["--moe-backend", "marlin"],
+      "expected_markers": ["Using 'MARLIN' NvFp4 MoE backend"],
+      "forbidden_markers": ["Using 'FLASHINFER_TRTLLM' NvFp4 MoE backend"],
+      "static_status": "eligible_for_runtime_probe"
+    },
+    {
+      "id": "moe_fp8_deep_gemm",
+      "axis": "moe",
+      "applicable_modes": ["tp", "tep", "dep", "pp"],
+      "applicable_precisions": ["FP8"],
+      "runtime_args": ["--moe-backend", "deep_gemm"],
+      "expected_markers": ["Fp8 MoE backend"],
+      "forbidden_markers": [],
+      "static_status": "eligible_for_runtime_probe",
+      "static_evidence": "pinned vLLM maps deep_gemm to the FP8 MoE oracle"
+    },
+    {
+      "id": "moe_fp8_cutlass",
+      "axis": "moe",
+      "applicable_modes": ["tp", "tep", "dep", "pp"],
+      "applicable_precisions": ["FP8"],
+      "runtime_args": ["--moe-backend", "cutlass"],
+      "expected_markers": ["Fp8 MoE backend"],
+      "forbidden_markers": [],
+      "static_status": "eligible_for_runtime_probe",
+      "static_evidence": "pinned vLLM maps cutlass to the FP8 MoE oracle"
+    },
+    {
+      "id": "moe_fp8_triton",
+      "axis": "moe",
+      "applicable_modes": ["tp", "tep", "dep", "pp"],
+      "applicable_precisions": ["FP8"],
+      "runtime_args": ["--moe-backend", "triton"],
+      "expected_markers": ["Fp8 MoE backend"],
+      "forbidden_markers": [],
+      "static_status": "eligible_for_runtime_probe",
+      "static_evidence": "pinned vLLM maps triton to the FP8 MoE oracle"
+    },
+    {
+      "id": "tp_nccl_only",
+      "axis": "tp_communication",
+      "applicable_modes": ["tp", "tep", "pp"],
+      "runtime_args": ["--disable-custom-all-reduce"],
+      "expected_markers": ["all-reduce backends (in dispatch order) for group 'tp:"],
+      "forbidden_markers": [],
+      "static_status": "eligible_for_runtime_probe"
+    },
+    {
+      "id": "ep_allgather_reducescatter",
+      "axis": "ep_communication",
+      "applicable_modes": ["tep", "dep"],
+      "runtime_args": ["--all2all-backend", "allgather_reducescatter"],
+      "expected_markers": ["Expert parallelism is enabled."],
+      "forbidden_markers": [],
+      "static_status": "eligible_for_runtime_probe"
+    },
+    {
+      "id": "ep_deepep_high_throughput",
+      "axis": "ep_communication",
+      "applicable_modes": ["tep", "dep"],
+      "runtime_args": ["--all2all-backend", "deepep_high_throughput"],
+      "expected_markers": ["Expert parallelism is enabled."],
+      "forbidden_markers": ["Falling back to 'allgather_reducescatter'"],
+      "static_status": "eligible_for_runtime_probe",
+      "static_evidence": "deep_ep 1.2.1 is installed"
+    },
+    {
+      "id": "ep_deepep_low_latency",
+      "axis": "ep_communication",
+      "applicable_modes": ["tep", "dep"],
+      "runtime_args": ["--all2all-backend", "deepep_low_latency"],
+      "expected_markers": ["Expert parallelism is enabled."],
+      "forbidden_markers": ["Falling back to 'allgather_reducescatter'"],
+      "static_status": "eligible_for_runtime_probe",
+      "static_evidence": "deep_ep 1.2.1 is installed"
+    },
+    {
+      "id": "ep_deepep_v2",
+      "axis": "ep_communication",
+      "applicable_modes": ["tep", "dep"],
+      "runtime_args": ["--all2all-backend", "deepep_v2"],
+      "expected_markers": ["Expert parallelism is enabled."],
+      "forbidden_markers": ["Falling back to 'allgather_reducescatter'"],
+      "static_status": "eligible_for_runtime_probe",
+      "static_evidence": "deep_ep 1.2.1 is installed"
+    },
+    {
+      "id": "ep_flashinfer_nvlink_two_sided",
+      "axis": "ep_communication",
+      "applicable_modes": ["tep", "dep"],
+      "runtime_args": ["--all2all-backend", "flashinfer_nvlink_two_sided"],
+      "expected_markers": ["Expert parallelism is enabled."],
+      "forbidden_markers": ["Falling back to 'allgather_reducescatter'"],
+      "static_status": "eligible_for_runtime_probe"
+    },
+    {
+      "id": "ep_flashinfer_nvlink_one_sided",
+      "axis": "ep_communication",
+      "applicable_modes": ["tep", "dep"],
+      "runtime_args": ["--all2all-backend", "flashinfer_nvlink_one_sided"],
+      "expected_markers": ["Expert parallelism is enabled."],
+      "forbidden_markers": ["Falling back to 'allgather_reducescatter'"],
+      "static_status": "eligible_for_runtime_probe"
+    },
+    {
+      "id": "ep_nixl",
+      "axis": "ep_communication",
+      "applicable_modes": ["tep", "dep"],
+      "runtime_args": ["--all2all-backend", "nixl_ep"],
+      "expected_markers": ["Expert parallelism is enabled."],
+      "forbidden_markers": ["Falling back to 'allgather_reducescatter'"],
+      "static_status": "eligible_for_runtime_probe",
+      "static_evidence": "nixl 1.2/1.3 packages are installed"
+    },
+    {
+      "id": "ep_naive_removed",
+      "axis": "ep_communication",
+      "applicable_modes": ["tep", "dep"],
+      "runtime_args": ["--all2all-backend", "naive"],
+      "expected_markers": [],
+      "forbidden_markers": [],
+      "static_status": "blocked_silent_fallback",
+      "static_reason": "vLLM 0.24.0 rewrites naive to allgather_reducescatter"
+    },
+    {
+      "id": "ep_pplx_removed",
+      "axis": "ep_communication",
+      "applicable_modes": ["tep", "dep"],
+      "runtime_args": ["--all2all-backend", "pplx"],
+      "expected_markers": [],
+      "forbidden_markers": [],
+      "static_status": "blocked_silent_fallback",
+      "static_reason": "vLLM 0.24.0 rewrites pplx to allgather_reducescatter and pplx_kernels is absent"
+    }
+  ]
+}

@@ -1,0 +1,1898 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-07-07T19:47:16.748502+00:00",
+  "run_id": "fpm-glm52-fp8-bf16kv-tep88-8d1079-full-a1-20260707t1",
+  "candidate_id": "glm52_fp8_bf16kv__tep8__w8__tp8_pp1_dp1_ep1__phase_decode__be_baseline_auto",
+  "stage": "full_subset",
+  "timing_boundary": "Dynamo scheduler schedule-to-update_from_output engine wall time",
+  "topology_aggregation": "maximum DP-rank wall time at each measured repeat, then summary over repeat maxima",
+  "topology": {
+    "world_size": 8,
+    "tensor_parallel_size": 8,
+    "pipeline_parallel_size": 1,
+    "data_parallel_size": 1,
+    "expert_parallel_enabled": true,
+    "nodes": 1,
+    "gpus_per_node": 8
+  },
+  "source": {
+    "case_config": {
+      "path": "/Users/yuanzhe/Desktop/codex_workspace/fpm/campaigns/glm52_aic_fpm_b200_nvfp4_fp8_w4_w8_w16_20260707/config/experiments/fpm_modeling_v2/runtime_capacity/glm52_fp8_bf16kv/tep8/w8/decode/baseline_auto/decode_capacity_eligible_full_151.json",
+      "sha256": "7d4b8b88c78c6ddc326ee81b8903920a133e57f92b6621800f79a563d122fe52"
+    },
+    "run_spec": {
+      "path": "/Users/yuanzhe/Desktop/codex_workspace/fpm/campaigns/glm52_aic_fpm_b200_nvfp4_fp8_w4_w8_w16_20260707/runs/glm52_fp8_bf16kv__tep8__w8__tp8_pp1_dp1_ep1__phase_decode__be_baseline_auto/full/attempt-1/control/run-spec.json",
+      "sha256": "96b2dbb278c17d7ad467d8bbd99d8017c7e078aed7c4999abf07886651bb68c4"
+    },
+    "benchmarks": [
+      {
+        "dp_rank": 0,
+        "path": "/Users/yuanzhe/Desktop/codex_workspace/fpm/campaigns/glm52_aic_fpm_b200_nvfp4_fp8_w4_w8_w16_20260707/runs/glm52_fp8_bf16kv__tep8__w8__tp8_pp1_dp1_ep1__phase_decode__be_baseline_auto/full/attempt-1/raw/artifacts/benchmark.json",
+        "sha256": "733bf9b84f4bdb70d1c5299fa6c6bade65086b4cd926009bfb2fb19f54f5911a",
+        "verdict": {
+          "dp_rank": 0,
+          "requested_points": 151,
+          "measured_points": 151,
+          "cancelled_points": 0,
+          "measured_observations": 755,
+          "decode_allocation_checks": 1057,
+          "available_physical_blocks": 13361
+        }
+      }
+    ]
+  },
+  "requested_counts": {
+    "prefill": 0,
+    "decode": 48,
+    "total": 48
+  },
+  "measured_point_count": 48,
+  "cancelled_points": [],
+  "measurement_quality": {
+    "high_cv_point_count": 0,
+    "by_phase": {
+      "prefill": {
+        "points": 0,
+        "high_cv_points": 0,
+        "high_cv_fraction": NaN
+      },
+      "decode": {
+        "points": 48,
+        "high_cv_points": 0,
+        "high_cv_fraction": 0.0
+      }
+    }
+  },
+  "results": [
+    {
+      "point": {
+        "point_type": "decode",
+        "local_batch_size": 1,
+        "global_batch_size": 1,
+        "suffix_length": 1,
+        "prefix_length": 2
+      },
+      "topology_wall_times_seconds": [
+        0.011070061940699816,
+        0.010977280791848898,
+        0.010980540420860052,
+        0.010994470212608576,
+        0.010939897038042545
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.010939897038042545,
+        "median_seconds": 0.010980540420860052,
+        "mean_seconds": 0.010992450080811978,
+        "max_seconds": 0.011070061940699816,
+        "std_seconds": 4.280525986340168e-05,
+        "cv_percent": 0.38940599728645564
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.011070061940699816,
+          0.010977280791848898,
+          0.010980540420860052,
+          0.010994470212608576,
+          0.010939897038042545
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.010980540420860052
+      },
+      "rank_median_skew_pct": 0.0
+    },
+    {
+      "point": {
+        "point_type": "decode",
+        "local_batch_size": 1,
+        "global_batch_size": 1,
+        "suffix_length": 1,
+        "prefix_length": 4
+      },
+      "topology_wall_times_seconds": [
+        0.010964863933622837,
+        0.011022248305380344,
+        0.010992581024765968,
+        0.01095554418861866,
+        0.011003810912370682
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.01095554418861866,
+        "median_seconds": 0.010992581024765968,
+        "mean_seconds": 0.010987809672951699,
+        "max_seconds": 0.011022248305380344,
+        "std_seconds": 2.462678743656246e-05,
+        "cv_percent": 0.2241282673214239
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.010964863933622837,
+          0.011022248305380344,
+          0.010992581024765968,
+          0.01095554418861866,
+          0.011003810912370682
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.010992581024765968
+      },
+      "rank_median_skew_pct": 0.0
+    },
+    {
+      "point": {
+        "point_type": "decode",
+        "local_batch_size": 1,
+        "global_batch_size": 1,
+        "suffix_length": 1,
+        "prefix_length": 16
+      },
+      "topology_wall_times_seconds": [
+        0.011040496174246073,
+        0.011002373415976763,
+        0.010988953988999128,
+        0.011011471040546894,
+        0.010989994741976261
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.010988953988999128,
+        "median_seconds": 0.011002373415976763,
+        "mean_seconds": 0.011006657872349024,
+        "max_seconds": 0.011040496174246073,
+        "std_seconds": 1.8855456659911564e-05,
+        "cv_percent": 0.1713095553490431
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.011040496174246073,
+          0.011002373415976763,
+          0.010988953988999128,
+          0.011011471040546894,
+          0.010989994741976261
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.011002373415976763
+      },
+      "rank_median_skew_pct": 0.0
+    },
+    {
+      "point": {
+        "point_type": "decode",
+        "local_batch_size": 1,
+        "global_batch_size": 1,
+        "suffix_length": 1,
+        "prefix_length": 64
+      },
+      "topology_wall_times_seconds": [
+        0.011002407874912024,
+        0.010964893270283937,
+        0.01100094011053443,
+        0.010992500931024551,
+        0.011005393229424953
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.010964893270283937,
+        "median_seconds": 0.01100094011053443,
+        "mean_seconds": 0.010993227083235978,
+        "max_seconds": 0.011005393229424953,
+        "std_seconds": 1.4799493859132537e-05,
+        "cv_percent": 0.13462374375674355
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.011002407874912024,
+          0.010964893270283937,
+          0.01100094011053443,
+          0.010992500931024551,
+          0.011005393229424953
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.01100094011053443
+      },
+      "rank_median_skew_pct": 0.0
+    },
+    {
+      "point": {
+        "point_type": "decode",
+        "local_batch_size": 1,
+        "global_batch_size": 1,
+        "suffix_length": 1,
+        "prefix_length": 256
+      },
+      "topology_wall_times_seconds": [
+        0.01099460106343031,
+        0.011022191029042006,
+        0.01098080538213253,
+        0.01096921507269144,
+        0.01090922998264432
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.01090922998264432,
+        "median_seconds": 0.01098080538213253,
+        "mean_seconds": 0.010975208505988121,
+        "max_seconds": 0.011022191029042006,
+        "std_seconds": 3.7426836800733067e-05,
+        "cv_percent": 0.3410125354822446
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.01099460106343031,
+          0.011022191029042006,
+          0.01098080538213253,
+          0.01096921507269144,
+          0.01090922998264432
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.01098080538213253
+      },
+      "rank_median_skew_pct": 0.0
+    },
+    {
+      "point": {
+        "point_type": "decode",
+        "local_batch_size": 1,
+        "global_batch_size": 1,
+        "suffix_length": 1,
+        "prefix_length": 1024
+      },
+      "topology_wall_times_seconds": [
+        0.011630154214799404,
+        0.011323282960802317,
+        0.011234865989536047,
+        0.01123403711244464,
+        0.011299798265099525
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.01123403711244464,
+        "median_seconds": 0.011299798265099525,
+        "mean_seconds": 0.011344427708536386,
+        "max_seconds": 0.011630154214799404,
+        "std_seconds": 0.00014715187931881287,
+        "cv_percent": 1.297129155383351
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.011630154214799404,
+          0.011323282960802317,
+          0.011234865989536047,
+          0.01123403711244464,
+          0.011299798265099525
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.011299798265099525
+      },
+      "rank_median_skew_pct": 0.0
+    },
+    {
+      "point": {
+        "point_type": "decode",
+        "local_batch_size": 1,
+        "global_batch_size": 1,
+        "suffix_length": 1,
+        "prefix_length": 4096
+      },
+      "topology_wall_times_seconds": [
+        0.011633500922471285,
+        0.011590566951781511,
+        0.011677713133394718,
+        0.011684935074299574,
+        0.011657939292490482
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.011590566951781511,
+        "median_seconds": 0.011657939292490482,
+        "mean_seconds": 0.011648931074887514,
+        "max_seconds": 0.011684935074299574,
+        "std_seconds": 3.420614950408438e-05,
+        "cv_percent": 0.2936419598002874
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.011633500922471285,
+          0.011590566951781511,
+          0.011677713133394718,
+          0.011684935074299574,
+          0.011657939292490482
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.011657939292490482
+      },
+      "rank_median_skew_pct": 0.0
+    },
+    {
+      "point": {
+        "point_type": "decode",
+        "local_batch_size": 1,
+        "global_batch_size": 1,
+        "suffix_length": 1,
+        "prefix_length": 16384
+      },
+      "topology_wall_times_seconds": [
+        0.012820866890251637,
+        0.012524762190878391,
+        0.012358427979052067,
+        0.012386257760226727,
+        0.012533453293144703
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.012358427979052067,
+        "median_seconds": 0.012524762190878391,
+        "mean_seconds": 0.012524753622710705,
+        "max_seconds": 0.012820866890251637,
+        "std_seconds": 0.000164075638177325,
+        "cv_percent": 1.310010904165111
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.012820866890251637,
+          0.012524762190878391,
+          0.012358427979052067,
+          0.012386257760226727,
+          0.012533453293144703
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.012524762190878391
+      },
+      "rank_median_skew_pct": 0.0
+    },
+    {
+      "point": {
+        "point_type": "decode",
+        "local_batch_size": 1,
+        "global_batch_size": 1,
+        "suffix_length": 1,
+        "prefix_length": 65536
+      },
+      "topology_wall_times_seconds": [
+        0.014905867632478476,
+        0.014987420290708542,
+        0.014912755228579044,
+        0.01477971812710166,
+        0.014914389234036207
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.01477971812710166,
+        "median_seconds": 0.014912755228579044,
+        "mean_seconds": 0.014900030102580786,
+        "max_seconds": 0.014987420290708542,
+        "std_seconds": 6.710321403304981e-05,
+        "cv_percent": 0.4503562313033655
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.014905867632478476,
+          0.014987420290708542,
+          0.014912755228579044,
+          0.01477971812710166,
+          0.014914389234036207
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.014912755228579044
+      },
+      "rank_median_skew_pct": 0.0
+    },
+    {
+      "point": {
+        "point_type": "decode",
+        "local_batch_size": 1,
+        "global_batch_size": 1,
+        "suffix_length": 1,
+        "prefix_length": 131072
+      },
+      "topology_wall_times_seconds": [
+        0.01841178024187684,
+        0.018564885016530752,
+        0.01842212677001953,
+        0.01825741585344076,
+        0.0182866882532835
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.01825741585344076,
+        "median_seconds": 0.01841178024187684,
+        "mean_seconds": 0.01838857922703028,
+        "max_seconds": 0.018564885016530752,
+        "std_seconds": 0.0001098481290185329,
+        "cv_percent": 0.5973714861943316
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.01841178024187684,
+          0.018564885016530752,
+          0.01842212677001953,
+          0.01825741585344076,
+          0.0182866882532835
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.01841178024187684
+      },
+      "rank_median_skew_pct": 0.0
+    },
+    {
+      "point": {
+        "point_type": "decode",
+        "local_batch_size": 2,
+        "global_batch_size": 2,
+        "suffix_length": 1,
+        "prefix_length": 16
+      },
+      "topology_wall_times_seconds": [
+        0.011837019119411707,
+        0.011836781166493893,
+        0.011879157740622759,
+        0.011823569890111685,
+        0.011825814843177795
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.011823569890111685,
+        "median_seconds": 0.011836781166493893,
+        "mean_seconds": 0.011840468551963568,
+        "max_seconds": 0.011879157740622759,
+        "std_seconds": 2.0112904659450836e-05,
+        "cv_percent": 0.1698657833613806
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.011837019119411707,
+          0.011836781166493893,
+          0.011879157740622759,
+          0.011823569890111685,
+          0.011825814843177795
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.011836781166493893
+      },
+      "rank_median_skew_pct": 0.0
+    },
+    {
+      "point": {
+        "point_type": "decode",
+        "local_batch_size": 2,
+        "global_batch_size": 2,
+        "suffix_length": 1,
+        "prefix_length": 16384
+      },
+      "topology_wall_times_seconds": [
+        0.014363301917910576,
+        0.014302533119916916,
+        0.014359061140567064,
+        0.0143564916215837,
+        0.014266810845583677
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.014266810845583677,
+        "median_seconds": 0.0143564916215837,
+        "mean_seconds": 0.014329639729112387,
+        "max_seconds": 0.014363301917910576,
+        "std_seconds": 3.847602735081017e-05,
+        "cv_percent": 0.26850659247658193
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.014363301917910576,
+          0.014302533119916916,
+          0.014359061140567064,
+          0.0143564916215837,
+          0.014266810845583677
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.0143564916215837
+      },
+      "rank_median_skew_pct": 0.0
+    },
+    {
+      "point": {
+        "point_type": "decode",
+        "local_batch_size": 4,
+        "global_batch_size": 4,
+        "suffix_length": 1,
+        "prefix_length": 2
+      },
+      "topology_wall_times_seconds": [
+        0.012452607043087482,
+        0.012484651058912277,
+        0.012467595748603344,
+        0.0124931619502604,
+        0.012474716175347567
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.012452607043087482,
+        "median_seconds": 0.012474716175347567,
+        "mean_seconds": 0.012474546395242214,
+        "max_seconds": 0.0124931619502604,
+        "std_seconds": 1.3987984868966415e-05,
+        "cv_percent": 0.11213221247308379
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.012452607043087482,
+          0.012484651058912277,
+          0.012467595748603344,
+          0.0124931619502604,
+          0.012474716175347567
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.012474716175347567
+      },
+      "rank_median_skew_pct": 0.0
+    },
+    {
+      "point": {
+        "point_type": "decode",
+        "local_batch_size": 4,
+        "global_batch_size": 4,
+        "suffix_length": 1,
+        "prefix_length": 4
+      },
+      "topology_wall_times_seconds": [
+        0.012322436086833477,
+        0.012303769122809172,
+        0.012376677244901657,
+        0.012319421861320734,
+        0.01234373589977622
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.012303769122809172,
+        "median_seconds": 0.012322436086833477,
+        "mean_seconds": 0.012333208043128253,
+        "max_seconds": 0.012376677244901657,
+        "std_seconds": 2.51918683277633e-05,
+        "cv_percent": 0.20426046686044158
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.012322436086833477,
+          0.012303769122809172,
+          0.012376677244901657,
+          0.012319421861320734,
+          0.01234373589977622
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.012322436086833477
+      },
+      "rank_median_skew_pct": 0.0
+    },
+    {
+      "point": {
+        "point_type": "decode",
+        "local_batch_size": 4,
+        "global_batch_size": 4,
+        "suffix_length": 1,
+        "prefix_length": 32
+      },
+      "topology_wall_times_seconds": [
+        0.012277068104594946,
+        0.012277962174266577,
+        0.012281300034373999,
+        0.012234225869178772,
+        0.012220728676766157
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.012220728676766157,
+        "median_seconds": 0.012277068104594946,
+        "mean_seconds": 0.01225825697183609,
+        "max_seconds": 0.012281300034373999,
+        "std_seconds": 2.5530386896426915e-05,
+        "cv_percent": 0.20827093896860016
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.012277068104594946,
+          0.012277962174266577,
+          0.012281300034373999,
+          0.012234225869178772,
+          0.012220728676766157
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.012277068104594946
+      },
+      "rank_median_skew_pct": 0.0
+    },
+    {
+      "point": {
+        "point_type": "decode",
+        "local_batch_size": 4,
+        "global_batch_size": 4,
+        "suffix_length": 1,
+        "prefix_length": 256
+      },
+      "topology_wall_times_seconds": [
+        0.013111522886902094,
+        0.013102625962346792,
+        0.013094806112349033,
+        0.013119802344590425,
+        0.013084556441754103
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.013084556441754103,
+        "median_seconds": 0.013102625962346792,
+        "mean_seconds": 0.01310266274958849,
+        "max_seconds": 0.013119802344590425,
+        "std_seconds": 1.234369665419117e-05,
+        "cv_percent": 0.0942075430780575
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.013111522886902094,
+          0.013102625962346792,
+          0.013094806112349033,
+          0.013119802344590425,
+          0.013084556441754103
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.013102625962346792
+      },
+      "rank_median_skew_pct": 0.0
+    },
+    {
+      "point": {
+        "point_type": "decode",
+        "local_batch_size": 4,
+        "global_batch_size": 4,
+        "suffix_length": 1,
+        "prefix_length": 1024
+      },
+      "topology_wall_times_seconds": [
+        0.013836640864610672,
+        0.013775403145700693,
+        0.013802747242152691,
+        0.013875802047550678,
+        0.013847961090505123
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.013775403145700693,
+        "median_seconds": 0.013836640864610672,
+        "mean_seconds": 0.013827710878103971,
+        "max_seconds": 0.013875802047550678,
+        "std_seconds": 3.510515155681433e-05,
+        "cv_percent": 0.25387536567894947
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.013836640864610672,
+          0.013775403145700693,
+          0.013802747242152691,
+          0.013875802047550678,
+          0.013847961090505123
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.013836640864610672
+      },
+      "rank_median_skew_pct": 0.0
+    },
+    {
+      "point": {
+        "point_type": "decode",
+        "local_batch_size": 4,
+        "global_batch_size": 4,
+        "suffix_length": 1,
+        "prefix_length": 131072
+      },
+      "topology_wall_times_seconds": [
+        0.040078765247017145,
+        0.04002504423260689,
+        0.039971855003386736,
+        0.03949214890599251,
+        0.03943904209882021
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.03943904209882021,
+        "median_seconds": 0.039971855003386736,
+        "mean_seconds": 0.039801371097564694,
+        "max_seconds": 0.040078765247017145,
+        "std_seconds": 0.0002767463151430485,
+        "cv_percent": 0.695318546852728
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.040078765247017145,
+          0.04002504423260689,
+          0.039971855003386736,
+          0.03949214890599251,
+          0.03943904209882021
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.039971855003386736
+      },
+      "rank_median_skew_pct": 0.0
+    },
+    {
+      "point": {
+        "point_type": "decode",
+        "local_batch_size": 8,
+        "global_batch_size": 8,
+        "suffix_length": 1,
+        "prefix_length": 8
+      },
+      "topology_wall_times_seconds": [
+        0.012848376296460629,
+        0.012801846023648977,
+        0.01279896916821599,
+        0.012853776104748249,
+        0.012849160004407167
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.01279896916821599,
+        "median_seconds": 0.012848376296460629,
+        "mean_seconds": 0.012830425519496202,
+        "max_seconds": 0.012853776104748249,
+        "std_seconds": 2.459573446296947e-05,
+        "cv_percent": 0.19169850934090643
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.012848376296460629,
+          0.012801846023648977,
+          0.01279896916821599,
+          0.012853776104748249,
+          0.012849160004407167
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.012848376296460629
+      },
+      "rank_median_skew_pct": 0.0
+    },
+    {
+      "point": {
+        "point_type": "decode",
+        "local_batch_size": 8,
+        "global_batch_size": 8,
+        "suffix_length": 1,
+        "prefix_length": 2048
+      },
+      "topology_wall_times_seconds": [
+        0.015424207784235477,
+        0.015612891409546137,
+        0.015405761078000069,
+        0.015409273095428944,
+        0.015390148852020502
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.015390148852020502,
+        "median_seconds": 0.015409273095428944,
+        "mean_seconds": 0.015448456443846226,
+        "max_seconds": 0.015612891409546137,
+        "std_seconds": 8.292751022440189e-05,
+        "cv_percent": 0.53680126895419
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.015424207784235477,
+          0.015612891409546137,
+          0.015405761078000069,
+          0.015409273095428944,
+          0.015390148852020502
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.015409273095428944
+      },
+      "rank_median_skew_pct": 0.0
+    },
+    {
+      "point": {
+        "point_type": "decode",
+        "local_batch_size": 16,
+        "global_batch_size": 16,
+        "suffix_length": 1,
+        "prefix_length": 2
+      },
+      "topology_wall_times_seconds": [
+        0.01467295503243804,
+        0.01470947079360485,
+        0.014708385802805424,
+        0.014663988258689642,
+        0.014633426908403635
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.014633426908403635,
+        "median_seconds": 0.01467295503243804,
+        "mean_seconds": 0.014677645359188318,
+        "max_seconds": 0.01470947079360485,
+        "std_seconds": 2.8711043514404797e-05,
+        "cv_percent": 0.19561069103247863
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.01467295503243804,
+          0.01470947079360485,
+          0.014708385802805424,
+          0.014663988258689642,
+          0.014633426908403635
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.01467295503243804
+      },
+      "rank_median_skew_pct": 0.0
+    },
+    {
+      "point": {
+        "point_type": "decode",
+        "local_batch_size": 16,
+        "global_batch_size": 16,
+        "suffix_length": 1,
+        "prefix_length": 4
+      },
+      "topology_wall_times_seconds": [
+        0.014517492614686489,
+        0.014758947305381298,
+        0.014495114330202341,
+        0.014583698939532042,
+        0.01451573008671403
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.014495114330202341,
+        "median_seconds": 0.014517492614686489,
+        "mean_seconds": 0.01457419665530324,
+        "max_seconds": 0.014758947305381298,
+        "std_seconds": 9.706780940977011e-05,
+        "cv_percent": 0.6660251107181898
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.014517492614686489,
+          0.014758947305381298,
+          0.014495114330202341,
+          0.014583698939532042,
+          0.01451573008671403
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.014517492614686489
+      },
+      "rank_median_skew_pct": 0.0
+    },
+    {
+      "point": {
+        "point_type": "decode",
+        "local_batch_size": 16,
+        "global_batch_size": 16,
+        "suffix_length": 1,
+        "prefix_length": 32
+      },
+      "topology_wall_times_seconds": [
+        0.014530106913298368,
+        0.014610912650823593,
+        0.014557059854269028,
+        0.014510689303278923,
+        0.014557046815752983
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.014510689303278923,
+        "median_seconds": 0.014557046815752983,
+        "mean_seconds": 0.01455316310748458,
+        "max_seconds": 0.014610912650823593,
+        "std_seconds": 3.3766521038844084e-05,
+        "cv_percent": 0.2320218689879056
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.014530106913298368,
+          0.014610912650823593,
+          0.014557059854269028,
+          0.014510689303278923,
+          0.014557046815752983
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.014557046815752983
+      },
+      "rank_median_skew_pct": 0.0
+    },
+    {
+      "point": {
+        "point_type": "decode",
+        "local_batch_size": 16,
+        "global_batch_size": 16,
+        "suffix_length": 1,
+        "prefix_length": 512
+      },
+      "topology_wall_times_seconds": [
+        0.016320873983204365,
+        0.01592712104320526,
+        0.015785044990479946,
+        0.016075218096375465,
+        0.01611071592196822
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.015785044990479946,
+        "median_seconds": 0.016075218096375465,
+        "mean_seconds": 0.016043794807046652,
+        "max_seconds": 0.016320873983204365,
+        "std_seconds": 0.00018044553933918434,
+        "cv_percent": 1.1247061029472292
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.016320873983204365,
+          0.01592712104320526,
+          0.015785044990479946,
+          0.016075218096375465,
+          0.01611071592196822
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.016075218096375465
+      },
+      "rank_median_skew_pct": 0.0
+    },
+    {
+      "point": {
+        "point_type": "decode",
+        "local_batch_size": 16,
+        "global_batch_size": 16,
+        "suffix_length": 1,
+        "prefix_length": 8192
+      },
+      "topology_wall_times_seconds": [
+        0.023431756999343634,
+        0.023437906987965107,
+        0.0234841238707304,
+        0.02410441543906927,
+        0.023279728833585978
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.023279728833585978,
+        "median_seconds": 0.023437906987965107,
+        "mean_seconds": 0.023547586426138876,
+        "max_seconds": 0.02410441543906927,
+        "std_seconds": 0.00028680298838682785,
+        "cv_percent": 1.2179719109915388
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.023431756999343634,
+          0.023437906987965107,
+          0.0234841238707304,
+          0.02410441543906927,
+          0.023279728833585978
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.023437906987965107
+      },
+      "rank_median_skew_pct": 0.0
+    },
+    {
+      "point": {
+        "point_type": "decode",
+        "local_batch_size": 16,
+        "global_batch_size": 16,
+        "suffix_length": 1,
+        "prefix_length": 32768
+      },
+      "topology_wall_times_seconds": [
+        0.04231495410203934,
+        0.04242106107994914,
+        0.04495411179959774,
+        0.042563161347061396,
+        0.042473940178751945
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.04231495410203934,
+        "median_seconds": 0.042473940178751945,
+        "mean_seconds": 0.042945445701479915,
+        "max_seconds": 0.04495411179959774,
+        "std_seconds": 0.0010075412812969164,
+        "cv_percent": 2.346095761353796
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.04231495410203934,
+          0.04242106107994914,
+          0.04495411179959774,
+          0.042563161347061396,
+          0.042473940178751945
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.042473940178751945
+      },
+      "rank_median_skew_pct": 0.0
+    },
+    {
+      "point": {
+        "point_type": "decode",
+        "local_batch_size": 32,
+        "global_batch_size": 32,
+        "suffix_length": 1,
+        "prefix_length": 2
+      },
+      "topology_wall_times_seconds": [
+        0.016701247077435255,
+        0.01692140568047762,
+        0.016705945134162903,
+        0.01667621498927474,
+        0.016660444904118776
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.016660444904118776,
+        "median_seconds": 0.016701247077435255,
+        "mean_seconds": 0.01673305155709386,
+        "max_seconds": 0.01692140568047762,
+        "std_seconds": 9.563020483490825e-05,
+        "cv_percent": 0.5715048717122162
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.016701247077435255,
+          0.01692140568047762,
+          0.016705945134162903,
+          0.01667621498927474,
+          0.016660444904118776
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.016701247077435255
+      },
+      "rank_median_skew_pct": 0.0
+    },
+    {
+      "point": {
+        "point_type": "decode",
+        "local_batch_size": 32,
+        "global_batch_size": 32,
+        "suffix_length": 1,
+        "prefix_length": 8
+      },
+      "topology_wall_times_seconds": [
+        0.01647969102486968,
+        0.01652512000873685,
+        0.016468698624521494,
+        0.016528191044926643,
+        0.016499424818903208
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.016468698624521494,
+        "median_seconds": 0.016499424818903208,
+        "mean_seconds": 0.016500225104391576,
+        "max_seconds": 0.016528191044926643,
+        "std_seconds": 2.3740505066423183e-05,
+        "cv_percent": 0.14387988597867424
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.01647969102486968,
+          0.01652512000873685,
+          0.016468698624521494,
+          0.016528191044926643,
+          0.016499424818903208
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.016499424818903208
+      },
+      "rank_median_skew_pct": 0.0
+    },
+    {
+      "point": {
+        "point_type": "decode",
+        "local_batch_size": 32,
+        "global_batch_size": 32,
+        "suffix_length": 1,
+        "prefix_length": 128
+      },
+      "topology_wall_times_seconds": [
+        0.017340296879410744,
+        0.017231235280632973,
+        0.017110439017415047,
+        0.01722324686124921,
+        0.017336726654320955
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.017110439017415047,
+        "median_seconds": 0.017231235280632973,
+        "mean_seconds": 0.017248388938605787,
+        "max_seconds": 0.017340296879410744,
+        "std_seconds": 8.509662084121232e-05,
+        "cv_percent": 0.49335982128015954
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.017340296879410744,
+          0.017231235280632973,
+          0.017110439017415047,
+          0.01722324686124921,
+          0.017336726654320955
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.017231235280632973
+      },
+      "rank_median_skew_pct": 0.0
+    },
+    {
+      "point": {
+        "point_type": "decode",
+        "local_batch_size": 32,
+        "global_batch_size": 32,
+        "suffix_length": 1,
+        "prefix_length": 1024
+      },
+      "topology_wall_times_seconds": [
+        0.01988679589703679,
+        0.019969670102000237,
+        0.019880028907209635,
+        0.02009250409901142,
+        0.020037360955029726
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.019880028907209635,
+        "median_seconds": 0.019969670102000237,
+        "mean_seconds": 0.019973271992057562,
+        "max_seconds": 0.02009250409901142,
+        "std_seconds": 8.307713523887086e-05,
+        "cv_percent": 0.41594154063443767
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.01988679589703679,
+          0.019969670102000237,
+          0.019880028907209635,
+          0.02009250409901142,
+          0.020037360955029726
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.019969670102000237
+      },
+      "rank_median_skew_pct": 0.0
+    },
+    {
+      "point": {
+        "point_type": "decode",
+        "local_batch_size": 64,
+        "global_batch_size": 64,
+        "suffix_length": 1,
+        "prefix_length": 2
+      },
+      "topology_wall_times_seconds": [
+        0.021338654216378927,
+        0.021339411847293377,
+        0.02131860191002488,
+        0.02130789216607809,
+        0.021331191062927246
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.02130789216607809,
+        "median_seconds": 0.021331191062927246,
+        "mean_seconds": 0.021327150240540504,
+        "max_seconds": 0.021339411847293377,
+        "std_seconds": 1.2189865400557154e-05,
+        "cv_percent": 0.05715655989230852
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.021338654216378927,
+          0.021339411847293377,
+          0.02131860191002488,
+          0.02130789216607809,
+          0.021331191062927246
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.021331191062927246
+      },
+      "rank_median_skew_pct": 0.0
+    },
+    {
+      "point": {
+        "point_type": "decode",
+        "local_batch_size": 64,
+        "global_batch_size": 64,
+        "suffix_length": 1,
+        "prefix_length": 16
+      },
+      "topology_wall_times_seconds": [
+        0.02113181073218584,
+        0.021146068815141916,
+        0.021165451034903526,
+        0.02128601400181651,
+        0.02116087917238474
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.02113181073218584,
+        "median_seconds": 0.02116087917238474,
+        "mean_seconds": 0.021178044751286505,
+        "max_seconds": 0.02128601400181651,
+        "std_seconds": 5.5264206980472114e-05,
+        "cv_percent": 0.2609504684190214
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.02113181073218584,
+          0.021146068815141916,
+          0.021165451034903526,
+          0.02128601400181651,
+          0.02116087917238474
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.02116087917238474
+      },
+      "rank_median_skew_pct": 0.0
+    },
+    {
+      "point": {
+        "point_type": "decode",
+        "local_batch_size": 64,
+        "global_batch_size": 64,
+        "suffix_length": 1,
+        "prefix_length": 256
+      },
+      "topology_wall_times_seconds": [
+        0.02300088806077838,
+        0.022892078384757042,
+        0.023000238928943872,
+        0.023021879140287638,
+        0.023012160789221525
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.022892078384757042,
+        "median_seconds": 0.02300088806077838,
+        "mean_seconds": 0.02298544906079769,
+        "max_seconds": 0.023021879140287638,
+        "std_seconds": 4.73621224007233e-05,
+        "cv_percent": 0.20605263040738533
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.02300088806077838,
+          0.022892078384757042,
+          0.023000238928943872,
+          0.023021879140287638,
+          0.023012160789221525
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.02300088806077838
+      },
+      "rank_median_skew_pct": 0.0
+    },
+    {
+      "point": {
+        "point_type": "decode",
+        "local_batch_size": 64,
+        "global_batch_size": 64,
+        "suffix_length": 1,
+        "prefix_length": 2048
+      },
+      "topology_wall_times_seconds": [
+        0.03177399607375264,
+        0.031258041970431805,
+        0.03138004383072257,
+        0.03129345737397671,
+        0.031313512939959764
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.031258041970431805,
+        "median_seconds": 0.031313512939959764,
+        "mean_seconds": 0.0314038104377687,
+        "max_seconds": 0.03177399607375264,
+        "std_seconds": 0.0001893051185614918,
+        "cv_percent": 0.602809391352772
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.03177399607375264,
+          0.031258041970431805,
+          0.03138004383072257,
+          0.03129345737397671,
+          0.031313512939959764
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.031313512939959764
+      },
+      "rank_median_skew_pct": 0.0
+    },
+    {
+      "point": {
+        "point_type": "decode",
+        "local_batch_size": 64,
+        "global_batch_size": 64,
+        "suffix_length": 1,
+        "prefix_length": 8192
+      },
+      "topology_wall_times_seconds": [
+        0.05387701839208603,
+        0.05396295199170709,
+        0.053915312979370356,
+        0.054281901102513075,
+        0.05553389200940728
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.05387701839208603,
+        "median_seconds": 0.05396295199170709,
+        "mean_seconds": 0.05431421529501677,
+        "max_seconds": 0.05553389200940728,
+        "std_seconds": 0.0006264671726875933,
+        "cv_percent": 1.1534129127795214
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.05387701839208603,
+          0.05396295199170709,
+          0.053915312979370356,
+          0.054281901102513075,
+          0.05553389200940728
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.05396295199170709
+      },
+      "rank_median_skew_pct": 0.0
+    },
+    {
+      "point": {
+        "point_type": "decode",
+        "local_batch_size": 128,
+        "global_batch_size": 128,
+        "suffix_length": 1,
+        "prefix_length": 2
+      },
+      "topology_wall_times_seconds": [
+        0.025052711833268404,
+        0.02496634190902114,
+        0.02506029698997736,
+        0.024993158876895905,
+        0.024989166762679815
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.02496634190902114,
+        "median_seconds": 0.024993158876895905,
+        "mean_seconds": 0.025012335274368525,
+        "max_seconds": 0.02506029698997736,
+        "std_seconds": 3.728403541092101e-05,
+        "cv_percent": 0.14906259252460907
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.025052711833268404,
+          0.02496634190902114,
+          0.02506029698997736,
+          0.024993158876895905,
+          0.024989166762679815
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.024993158876895905
+      },
+      "rank_median_skew_pct": 0.0
+    },
+    {
+      "point": {
+        "point_type": "decode",
+        "local_batch_size": 128,
+        "global_batch_size": 128,
+        "suffix_length": 1,
+        "prefix_length": 4
+      },
+      "topology_wall_times_seconds": [
+        0.024619527626782656,
+        0.024692253209650517,
+        0.024689219892024994,
+        0.024640488903969526,
+        0.024743591900914907
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.024619527626782656,
+        "median_seconds": 0.024689219892024994,
+        "mean_seconds": 0.02467701630666852,
+        "max_seconds": 0.024743591900914907,
+        "std_seconds": 4.3480110212024454e-05,
+        "cv_percent": 0.17619678842727327
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.024619527626782656,
+          0.024692253209650517,
+          0.024689219892024994,
+          0.024640488903969526,
+          0.024743591900914907
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.024689219892024994
+      },
+      "rank_median_skew_pct": 0.0
+    },
+    {
+      "point": {
+        "point_type": "decode",
+        "local_batch_size": 128,
+        "global_batch_size": 128,
+        "suffix_length": 1,
+        "prefix_length": 64
+      },
+      "topology_wall_times_seconds": [
+        0.023897592909634113,
+        0.02461804309859872,
+        0.02421987522393465,
+        0.024097477085888386,
+        0.02388387219980359
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.02388387219980359,
+        "median_seconds": 0.024097477085888386,
+        "mean_seconds": 0.02414337210357189,
+        "max_seconds": 0.02461804309859872,
+        "std_seconds": 0.00026870773930857576,
+        "cv_percent": 1.112966896901787
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.023897592909634113,
+          0.02461804309859872,
+          0.02421987522393465,
+          0.024097477085888386,
+          0.02388387219980359
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.024097477085888386
+      },
+      "rank_median_skew_pct": 0.0
+    },
+    {
+      "point": {
+        "point_type": "decode",
+        "local_batch_size": 256,
+        "global_batch_size": 256,
+        "suffix_length": 1,
+        "prefix_length": 2
+      },
+      "topology_wall_times_seconds": [
+        0.03249098267406225,
+        0.03224522713571787,
+        0.03220513882115483,
+        0.03222882794216275,
+        0.032604348845779896
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.03220513882115483,
+        "median_seconds": 0.03224522713571787,
+        "mean_seconds": 0.03235490508377552,
+        "max_seconds": 0.032604348845779896,
+        "std_seconds": 0.00016192216174933606,
+        "cv_percent": 0.5004563027772024
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.03249098267406225,
+          0.03224522713571787,
+          0.03220513882115483,
+          0.03222882794216275,
+          0.032604348845779896
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.03224522713571787
+      },
+      "rank_median_skew_pct": 0.0
+    },
+    {
+      "point": {
+        "point_type": "decode",
+        "local_batch_size": 256,
+        "global_batch_size": 256,
+        "suffix_length": 1,
+        "prefix_length": 8
+      },
+      "topology_wall_times_seconds": [
+        0.03126491792500019,
+        0.03140719374641776,
+        0.03127735108137131,
+        0.03152493201196194,
+        0.03139744279906154
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.03126491792500019,
+        "median_seconds": 0.03139744279906154,
+        "mean_seconds": 0.03137436751276255,
+        "max_seconds": 0.03152493201196194,
+        "std_seconds": 9.557311242621637e-05,
+        "cv_percent": 0.30462163862694247
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.03126491792500019,
+          0.03140719374641776,
+          0.03127735108137131,
+          0.03152493201196194,
+          0.03139744279906154
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.03139744279906154
+      },
+      "rank_median_skew_pct": 0.0
+    },
+    {
+      "point": {
+        "point_type": "decode",
+        "local_batch_size": 256,
+        "global_batch_size": 256,
+        "suffix_length": 1,
+        "prefix_length": 512
+      },
+      "topology_wall_times_seconds": [
+        0.041578817181289196,
+        0.04427652806043625,
+        0.04200838319957256,
+        0.04165943060070276,
+        0.042383654974401
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.041578817181289196,
+        "median_seconds": 0.04200838319957256,
+        "mean_seconds": 0.04238136280328035,
+        "max_seconds": 0.04427652806043625,
+        "std_seconds": 0.0009895489852712641,
+        "cv_percent": 2.3348682529733855
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.041578817181289196,
+          0.04427652806043625,
+          0.04200838319957256,
+          0.04165943060070276,
+          0.042383654974401
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.04200838319957256
+      },
+      "rank_median_skew_pct": 0.0
+    },
+    {
+      "point": {
+        "point_type": "decode",
+        "local_batch_size": 256,
+        "global_batch_size": 256,
+        "suffix_length": 1,
+        "prefix_length": 2048
+      },
+      "topology_wall_times_seconds": [
+        0.07182446494698524,
+        0.07106032874435186,
+        0.07532598404213786,
+        0.07107722526416183,
+        0.07081914180889726
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.07081914180889726,
+        "median_seconds": 0.07107722526416183,
+        "mean_seconds": 0.07202142896130681,
+        "max_seconds": 0.07532598404213786,
+        "std_seconds": 0.001686393059210465,
+        "cv_percent": 2.3415156898878973
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.07182446494698524,
+          0.07106032874435186,
+          0.07532598404213786,
+          0.07107722526416183,
+          0.07081914180889726
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.07107722526416183
+      },
+      "rank_median_skew_pct": 0.0
+    },
+    {
+      "point": {
+        "point_type": "decode",
+        "local_batch_size": 512,
+        "global_batch_size": 512,
+        "suffix_length": 1,
+        "prefix_length": 64
+      },
+      "topology_wall_times_seconds": [
+        0.047700843308120966,
+        0.04789832513779402,
+        0.04722188366577029,
+        0.047268875408917665,
+        0.04721161210909486
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.04721161210909486,
+        "median_seconds": 0.047268875408917665,
+        "mean_seconds": 0.04746030792593956,
+        "max_seconds": 0.04789832513779402,
+        "std_seconds": 0.0002846255412602889,
+        "cv_percent": 0.5997127993868873
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.047700843308120966,
+          0.04789832513779402,
+          0.04722188366577029,
+          0.047268875408917665,
+          0.04721161210909486
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.047268875408917665
+      },
+      "rank_median_skew_pct": 0.0
+    },
+    {
+      "point": {
+        "point_type": "decode",
+        "local_batch_size": 1024,
+        "global_batch_size": 1024,
+        "suffix_length": 1,
+        "prefix_length": 2
+      },
+      "topology_wall_times_seconds": [
+        0.0734860161319375,
+        0.07347466889768839,
+        0.07434988906607032,
+        0.07380253914743662,
+        0.07401862787082791
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.07347466889768839,
+        "median_seconds": 0.07380253914743662,
+        "mean_seconds": 0.07382634822279215,
+        "max_seconds": 0.07434988906607032,
+        "std_seconds": 0.00033200531003867693,
+        "cv_percent": 0.44971113705469473
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.0734860161319375,
+          0.07347466889768839,
+          0.07434988906607032,
+          0.07380253914743662,
+          0.07401862787082791
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.07380253914743662
+      },
+      "rank_median_skew_pct": 0.0
+    },
+    {
+      "point": {
+        "point_type": "decode",
+        "local_batch_size": 1024,
+        "global_batch_size": 1024,
+        "suffix_length": 1,
+        "prefix_length": 4
+      },
+      "topology_wall_times_seconds": [
+        0.07356919534504414,
+        0.07362200506031513,
+        0.0736559210345149,
+        0.07538354303687811,
+        0.0739714140072465
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.07356919534504414,
+        "median_seconds": 0.0736559210345149,
+        "mean_seconds": 0.07404041569679976,
+        "max_seconds": 0.07538354303687811,
+        "std_seconds": 0.0006861056056883455,
+        "cv_percent": 0.9266636326003246
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.07356919534504414,
+          0.07362200506031513,
+          0.0736559210345149,
+          0.07538354303687811,
+          0.0739714140072465
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.0736559210345149
+      },
+      "rank_median_skew_pct": 0.0
+    },
+    {
+      "point": {
+        "point_type": "decode",
+        "local_batch_size": 1024,
+        "global_batch_size": 1024,
+        "suffix_length": 1,
+        "prefix_length": 16
+      },
+      "topology_wall_times_seconds": [
+        0.0759906298480928,
+        0.07465599477291107,
+        0.07372009195387363,
+        0.07364083267748356,
+        0.07383753079921007
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.07364083267748356,
+        "median_seconds": 0.07383753079921007,
+        "mean_seconds": 0.07436901601031423,
+        "max_seconds": 0.0759906298480928,
+        "std_seconds": 0.0008883488251715846,
+        "cv_percent": 1.1945146955398462
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.0759906298480928,
+          0.07465599477291107,
+          0.07372009195387363,
+          0.07364083267748356,
+          0.07383753079921007
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.07383753079921007
+      },
+      "rank_median_skew_pct": 0.0
+    },
+    {
+      "point": {
+        "point_type": "decode",
+        "local_batch_size": 1024,
+        "global_batch_size": 1024,
+        "suffix_length": 1,
+        "prefix_length": 128
+      },
+      "topology_wall_times_seconds": [
+        0.08329439908266068,
+        0.08592587057501078,
+        0.08430490316823125,
+        0.08378905709832907,
+        0.08381138229742646
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.08329439908266068,
+        "median_seconds": 0.08381138229742646,
+        "mean_seconds": 0.08422512244433164,
+        "max_seconds": 0.08592587057501078,
+        "std_seconds": 0.0009084590292379824,
+        "cv_percent": 1.0786081431207486
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.08329439908266068,
+          0.08592587057501078,
+          0.08430490316823125,
+          0.08378905709832907,
+          0.08381138229742646
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.08381138229742646
+      },
+      "rank_median_skew_pct": 0.0
+    },
+    {
+      "point": {
+        "point_type": "decode",
+        "local_batch_size": 1024,
+        "global_batch_size": 1024,
+        "suffix_length": 1,
+        "prefix_length": 512
+      },
+      "topology_wall_times_seconds": [
+        0.11565117537975311,
+        0.11598363984376192,
+        0.1140815350227058,
+        0.11945270514115691,
+        0.11413807887583971
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.1140815350227058,
+        "median_seconds": 0.11565117537975311,
+        "mean_seconds": 0.11586142685264349,
+        "max_seconds": 0.11945270514115691,
+        "std_seconds": 0.0019541936760736497,
+        "cv_percent": 1.6866646037072026
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.11565117537975311,
+          0.11598363984376192,
+          0.1140815350227058,
+          0.11945270514115691,
+          0.11413807887583971
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.11565117537975311
+      },
+      "rank_median_skew_pct": 0.0
+    }
+  ],
+  "subset": {
+    "purpose": "glm52_fp8_bf16kv__tep8__w8__tp8_pp1_dp1_ep1__phase_decode__be_baseline_auto_decode_only_capacity_sparse",
+    "sampling_method": null,
+    "source_aggregate_sha256": "81c6371aa0ebd5e8c1071f23e5d4864155fbb32cbb8f03e5a5649cafbec6d375",
+    "case_config_sha256": "c2265f7ab08aca0e37f2d7e3d0d479503f93692f7f31327ee737317d4bc6eb76"
+  }
+}

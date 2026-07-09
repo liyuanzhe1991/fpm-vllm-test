@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-07-07T12:51:33.197378+00:00",
+  "candidate_id": "glm52_nvfp4_bf16kv__tep4__w4__tp4_pp1_dp1_ep1__phase_prefill__be_baseline_auto",
+  "validation_stage": "audit",
+  "selection_and_predictor_frozen_before_validation_labels": true,
+  "method_freeze_status": "frozen_before_validation",
+  "source_hashes": {
+    "validation": "87dd865d0ed8c91a19ce3d029c32b36bb22df9e74b9bc1dc8a35628c4d5f561d",
+    "validation_config": "cfec7136f998ddebd0f0c0124fcd25def8e1bb824cfafd0adebb1fccf7aae424",
+    "training:anchors_halton_workload_maximin": "be30cde0f8a12e5970b38a13c7946cc4d8c8cb5de96dd88fa563b051eb55dedb"
+  },
+  "thresholds": {
+    "mape_pct_lt": 10.0,
+    "p95_ape_pct_lt": 30.0,
+    "median_ape_reported_as_diagnostic": true,
+    "minimum_heldout_per_phase": 32
+  },
+  "active_phases": [
+    "prefill"
+  ],
+  "measurement_quality": {
+    "training": {
+      "anchors_halton_workload_maximin": {
+        "high_cv_point_count": 0,
+        "by_phase": {
+          "prefill": {
+            "points": 48,
+            "high_cv_points": 0,
+            "high_cv_fraction": 0.0
+          },
+          "decode": {
+            "points": 0,
+            "high_cv_points": 0,
+            "high_cv_fraction": NaN
+          }
+        }
+      }
+    },
+    "validation": {
+      "high_cv_point_count": 0,
+      "by_phase": {
+        "prefill": {
+          "points": 74,
+          "high_cv_points": 0,
+          "high_cv_fraction": 0.0
+        },
+        "decode": {
+          "points": 0,
+          "high_cv_points": 0,
+          "high_cv_fraction": NaN
+        }
+      }
+    },
+    "pass": true
+  },
+  "summaries": {
+    "anchors_halton_workload_maximin": {
+      "raw_latency_idw4": {
+        "prefill": {
+          "heldout_count": 74,
+          "mape_pct": 33.2408349237124,
+          "median_ape_pct": 27.00409682814004,
+          "p90_ape_pct": 66.74908651086726,
+          "p95_ape_pct": 89.18036121161124,
+          "max_ape_pct": 110.01501164555327,
+          "aggregate_signed_latency_error_pct": 7.108232803543172,
+          "nearest_distance_p95": 0.1,
+          "regime_fallback_count": 0,
+          "acceptance_status": "failed"
+        }
+      },
+      "workload_log_latency_idw4": {
+        "prefill": {
+          "heldout_count": 74,
+          "mape_pct": 17.079564424092148,
+          "median_ape_pct": 15.832157045677175,
+          "p90_ape_pct": 34.80581701395861,
+          "p95_ape_pct": 39.90367239628178,
+          "max_ape_pct": 42.18704425294772,
+          "aggregate_signed_latency_error_pct": -5.459082890102755,
+          "nearest_distance_p95": 0.11601813484303541,
+          "regime_fallback_count": 0,
+          "acceptance_status": "failed"
+        }
+      },
+      "regime_aware_log_latency_idw4": {
+        "prefill": {
+          "heldout_count": 74,
+          "mape_pct": 29.510314777623552,
+          "median_ape_pct": 19.104401305851503,
+          "p90_ape_pct": 77.53115494602336,
+          "p95_ape_pct": 100.18113395524804,
+          "max_ape_pct": 154.7903812879883,
+          "aggregate_signed_latency_error_pct": -2.881511909831711,
+          "nearest_distance_p95": 0.11601813484303541,
+          "regime_fallback_count": 25,
+          "acceptance_status": "failed"
+        }
+      },
+      "workload_log_latency_local_quadratic12": {
+        "prefill": {
+          "heldout_count": 74,
+          "mape_pct": 6.90102041286322,
+          "median_ape_pct": 4.77984938810452,
+          "p90_ape_pct": 14.284535170102032,
+          "p95_ape_pct": 20.01235588895832,
+          "max_ape_pct": 38.130502784656024,
+          "aggregate_signed_latency_error_pct": 3.300868193685428,
+          "nearest_distance_p95": 0.11601813484303541,
+          "regime_fallback_count": 0,
+          "acceptance_status": "passed"
+        }
+      }
+    }
+  },
+  "primary": {
+    "sampler": "anchors_halton_workload_maximin",
+    "predictor": "workload_log_latency_local_quadratic12",
+    "by_phase": {
+      "prefill": {
+        "heldout_count": 74,
+        "mape_pct": 6.90102041286322,
+        "median_ape_pct": 4.77984938810452,
+        "p90_ape_pct": 14.284535170102032,
+        "p95_ape_pct": 20.01235588895832,
+        "max_ape_pct": 38.130502784656024,
+        "aggregate_signed_latency_error_pct": 3.300868193685428,
+        "nearest_distance_p95": 0.11601813484303541,
+        "regime_fallback_count": 0,
+        "acceptance_status": "passed"
+      }
+    },
+    "accuracy_pass": true,
+    "measurement_quality_pass": true,
+    "measurement_quality_policy": "record_only_not_an_acceptance_gate",
+    "overall_pass": true
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "status": "frozen_before_validation_artifact_access",
+  "frozen_at_utc": "2026-07-06T17:51:34Z",
+  "candidate_id": "glm52_nvfp4__tep__w4__tp4_pp1_dp1_ep1__be_baseline_auto",
+  "sampler": "anchors_halton_workload_maximin",
+  "predictor": "workload_log_latency_local_quadratic12",
+  "predictor_contract": {
+    "neighbor_count": 12,
+    "coordinate": [
+      "normalized_log_batch",
+      "normalized_log_length",
+      "normalized_log_batch_times_length"
+    ],
+    "fit": "target_centered_quadratic_log_latency",
+    "weight": "inverse_euclidean_distance",
+    "non_intercept_ridge": 0.001,
+    "latency_labels_used_for_selection_or_freeze": false
+  },
+  "acceptance": {
+    "mape_pct_lt": 10.0,
+    "p95_ape_pct_lt": 30.0,
+    "median_ape_is_diagnostic_only": true,
+    "minimum_heldout_per_phase": 32
+  },
+  "sources": {
+    "analysis": {
+      "path": "src/fpm_campaign/analysis.py",
+      "sha256": "9af6c87a21c267e3d6e2d853e15448f818f8b5a43b96c7e8a4e93947dddcedcf"
+    },
+    "capacity_repaired_training": {
+      "path": "derived/glm52_nvfp4__tep__w4__tp4_pp1_dp1_ep1__be_baseline_auto/capacity-design/attempt-1/capacity_repaired_sparse_96.json",
+      "sha256": "6ec640ffe28a3fba4bc51a2a9068513823129b073baf72e493cb0233327473c9"
+    },
+    "capacity_eligible_heldout_coordinates": {
+      "path": "derived/glm52_nvfp4__tep__w4__tp4_pp1_dp1_ep1__be_baseline_auto/capacity-design/attempt-1/capacity_eligible_heldout_168.json",
+      "sha256": "f5151d7d27f346f1bdd3841551449c09d7d6fbbbca424cb3112dd010486e0207"
+    }
+  },
+  "validation_label_access_at_freeze": "none; held-out run had not been launched"
+}

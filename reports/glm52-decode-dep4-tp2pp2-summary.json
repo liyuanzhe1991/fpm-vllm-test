@@ -1,0 +1,480 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-07-07T08:07:23.260980+00:00",
+  "experiment_id": "glm52-nvfp4-decode-only-dep4-vs-tp2pp2-w4-b200-20260707",
+  "status": "passed",
+  "model": {
+    "model_id": "glm52_nvfp4",
+    "weight_precision": "NVFP4",
+    "kv_cache_dtype": "fp8_e4m3",
+    "gpu": "NVIDIA B200",
+    "world_size": 4
+  },
+  "phase_scope": "decode_only",
+  "engine_envelope": {
+    "max_num_batched_tokens": 1024,
+    "max_num_seqs": 1024,
+    "max_model_len": 131074,
+    "cudagraph_capture_sizes": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128,
+      256,
+      512,
+      1024
+    ],
+    "max_cudagraph_capture_size": 1024
+  },
+  "sampling": {
+    "source": "184 AIC Decode coordinates",
+    "method": "anchors + Halton + workload maximin, then capacity-aware role-preserving backfill",
+    "budget": 48,
+    "latency_labels_used": false
+  },
+  "interpolation": {
+    "predictor": "workload_log_latency_local_quadratic12",
+    "neighbor_count": 12,
+    "frozen_before_heldout_labels": true
+  },
+  "acceptance": {
+    "mape_pct_lt": 10.0,
+    "p95_ape_pct_lt": 30.0
+  },
+  "candidates": [
+    {
+      "label": "DEP4",
+      "candidate_id": "glm52_nvfp4__dep__w4__tp1_pp1_dp4_ep1__be_baseline_auto",
+      "topology": "TP1 / PP1 / DP4 / EP-on",
+      "backend_variant": "baseline_auto",
+      "runtime_backends": {
+        "decode_attention": "FLASHINFER_MLA_SPARSE",
+        "moe": "FLASHINFER_TRTLLM NvFp4",
+        "communication": "NCCL 2.28.9+cuda13.0; single-node P2P/CUMEM with NVLS available"
+      },
+      "runtime_backend_evidence": {
+        "decode_attention": {
+          "path": "runs/glm52_nvfp4__dep__w4__tp1_pp1_dp4_ep1__be_baseline_auto/decode_sparse/attempt-2/raw/pod-logs/fpm-glm52-nvfp4-dep4-74c996-decode-sparse-a2-2026070-0.log",
+          "line": 980,
+          "text": "(Worker_DP0_EP0 pid=2592) INFO 07-07 06:17:40 [cuda.py:480] Using FLASHINFER_MLA_SPARSE attention backend out of potential backends: ['FLASHINFER_MLA_SPARSE']."
+        },
+        "moe": {
+          "path": "runs/glm52_nvfp4__dep__w4__tp1_pp1_dp4_ep1__be_baseline_auto/decode_sparse/attempt-2/raw/pod-logs/fpm-glm52-nvfp4-dep4-74c996-decode-sparse-a2-2026070-0.log",
+          "line": 989,
+          "text": "(Worker_DP0_EP0 pid=2592) INFO 07-07 06:17:40 [nvfp4.py:270] Using 'FLASHINFER_TRTLLM' NvFp4 MoE backend out of potential backends: ['FLASHINFER_TRTLLM', 'FLASHINFER_CUTEDSL', 'FLASHINFER_CUTEDSL_BATCHED', 'FLASHINFER_CUTLASS', 'VLLM_CUTLASS', 'MARLIN', 'EMULATION']."
+        },
+        "communication": {
+          "path": "runs/glm52_nvfp4__dep__w4__tp1_pp1_dp4_ep1__be_baseline_auto/decode_sparse/attempt-2/raw/pod-logs/fpm-glm52-nvfp4-dep4-74c996-decode-sparse-a2-2026070-0.log",
+          "line": 565,
+          "text": "fpm-glm52-nvfp4-dep4-74c996-decode-sparse-a2-2026070-0:2592:2592 [0] NCCL INFO NCCL version 2.28.9+cuda13.0"
+        }
+      },
+      "capacity": {
+        "aic_candidate": 184,
+        "capacity_eligible": 148,
+        "capacity_cancelled": 36,
+        "sparse_budget": 48,
+        "heldout": 100,
+        "available_physical_blocks": 8426,
+        "filtered_selected": 7,
+        "replacement_count": 7,
+        "repair_path": "derived/glm52_nvfp4__dep__w4__tp1_pp1_dp4_ep1__be_baseline_auto/decode_capacity/attempt-3/capacity-repair.json"
+      },
+      "sampled_points": {
+        "1": [
+          2,
+          4,
+          16,
+          64,
+          256,
+          1024,
+          4096,
+          16384,
+          65536,
+          131072
+        ],
+        "4": [
+          2,
+          4,
+          32,
+          256,
+          1024,
+          131072
+        ],
+        "16": [
+          2,
+          4,
+          32,
+          512,
+          8192,
+          32768
+        ],
+        "64": [
+          2,
+          16,
+          256,
+          2048,
+          8192
+        ],
+        "256": [
+          2,
+          8,
+          512,
+          1024
+        ],
+        "1024": [
+          2,
+          4,
+          16,
+          128,
+          256
+        ],
+        "32": [
+          2,
+          8,
+          128,
+          1024
+        ],
+        "128": [
+          2,
+          4,
+          64
+        ],
+        "2": [
+          16,
+          16384
+        ],
+        "512": [
+          64
+        ],
+        "8": [
+          8,
+          2048
+        ]
+      },
+      "collection": {
+        "sparse_requested": 48,
+        "sparse_measured": 48,
+        "sparse_cancelled": 0,
+        "heldout_requested": 100,
+        "heldout_measured": 100,
+        "heldout_cancelled": 0,
+        "warmup_repeats": 2,
+        "measured_repeats": 5,
+        "high_cv_points": 0,
+        "high_cv_fraction": 0.0
+      },
+      "timing": {
+        "capacity_probe": {
+          "path": "runs/glm52_nvfp4__dep__w4__tp1_pp1_dp4_ep1__be_baseline_auto/decode_probe/attempt-3/raw/resource-wall-clock.json",
+          "seconds": 264.208872,
+          "started_at_utc": "2026-07-07T06:09:18Z",
+          "finished_at_utc": "2026-07-07T06:13:42.208872+00:00"
+        },
+        "sparse": {
+          "path": "runs/glm52_nvfp4__dep__w4__tp1_pp1_dp4_ep1__be_baseline_auto/decode_sparse/attempt-2/raw/resource-wall-clock.json",
+          "seconds": 289.2136,
+          "started_at_utc": "2026-07-07T06:16:52Z",
+          "finished_at_utc": "2026-07-07T06:21:41.213600+00:00"
+        },
+        "heldout": {
+          "path": "runs/glm52_nvfp4__dep__w4__tp1_pp1_dp4_ep1__be_baseline_auto/decode_audit/attempt-1/raw/resource-wall-clock.json",
+          "seconds": 304.128449,
+          "started_at_utc": "2026-07-07T07:34:47Z",
+          "finished_at_utc": "2026-07-07T07:39:51.128449+00:00"
+        },
+        "formal_collection_seconds": 857.550921,
+        "successful_jobs_including_smoke_seconds": 1111.559415
+      },
+      "accuracy": {
+        "heldout_count": 100,
+        "mape_pct": 3.1998481662145535,
+        "median_ape_pct": 1.9965814912132722,
+        "p90_ape_pct": 6.908339852331305,
+        "p95_ape_pct": 9.551374072796893,
+        "max_ape_pct": 17.217166202893953,
+        "aggregate_signed_latency_error_pct": 1.8914910878057511,
+        "nearest_distance_p95": 0.11601813484303543,
+        "regime_fallback_count": 0,
+        "acceptance_status": "passed"
+      },
+      "artifacts": {
+        "sparse_config": "derived/glm52_nvfp4__dep__w4__tp1_pp1_dp4_ep1__be_baseline_auto/decode_capacity/attempt-3/decode_capacity_sparse_48.json",
+        "heldout_config": "derived/glm52_nvfp4__dep__w4__tp1_pp1_dp4_ep1__be_baseline_auto/decode_capacity/attempt-3/decode_capacity_heldout_100.json",
+        "sparse_aggregate": "derived/glm52_nvfp4__dep__w4__tp1_pp1_dp4_ep1__be_baseline_auto/decode_sparse/attempt-2/aggregate.json",
+        "heldout_aggregate": "derived/glm52_nvfp4__dep__w4__tp1_pp1_dp4_ep1__be_baseline_auto/decode_audit/attempt-1/aggregate.json",
+        "accuracy": "derived/glm52_nvfp4__dep__w4__tp1_pp1_dp4_ep1__be_baseline_auto/accuracy/decode-only-capacity-attempt-3/accuracy.json",
+        "predictions": "derived/glm52_nvfp4__dep__w4__tp1_pp1_dp4_ep1__be_baseline_auto/accuracy/decode-only-capacity-attempt-3/point_predictions.csv"
+      }
+    },
+    {
+      "label": "TP2PP2",
+      "candidate_id": "glm52_nvfp4__pp__w4__tp2_pp2_dp1_ep0__be_baseline_auto",
+      "topology": "TP2 / PP2 / DP1 / EP-off",
+      "backend_variant": "baseline_auto",
+      "runtime_backends": {
+        "decode_attention": "FLASHINFER_MLA_SPARSE",
+        "moe": "FLASHINFER_TRTLLM NvFp4",
+        "communication": "NCCL 2.28.9+cuda13.0; single-node P2P/CUMEM with NVLS available"
+      },
+      "runtime_backend_evidence": {
+        "decode_attention": {
+          "path": "runs/glm52_nvfp4__pp__w4__tp2_pp2_dp1_ep0__be_baseline_auto/decode_sparse/attempt-1/raw/pod-logs/fpm-glm52-nvfp4-pp4-1af10e-decode-sparse-a1-20260707-0.log",
+          "line": 1199,
+          "text": "(Worker_PP0_TP0 pid=1527) INFO 07-07 07:50:51 [cuda.py:480] Using FLASHINFER_MLA_SPARSE attention backend out of potential backends: ['FLASHINFER_MLA_SPARSE']."
+        },
+        "moe": {
+          "path": "runs/glm52_nvfp4__pp__w4__tp2_pp2_dp1_ep0__be_baseline_auto/decode_sparse/attempt-1/raw/pod-logs/fpm-glm52-nvfp4-pp4-1af10e-decode-sparse-a1-20260707-0.log",
+          "line": 1210,
+          "text": "(Worker_PP0_TP0 pid=1527) INFO 07-07 07:50:51 [nvfp4.py:270] Using 'FLASHINFER_TRTLLM' NvFp4 MoE backend out of potential backends: ['FLASHINFER_TRTLLM', 'FLASHINFER_CUTEDSL', 'FLASHINFER_CUTEDSL_BATCHED', 'FLASHINFER_CUTLASS', 'VLLM_CUTLASS', 'MARLIN', 'EMULATION']."
+        },
+        "communication": {
+          "path": "runs/glm52_nvfp4__pp__w4__tp2_pp2_dp1_ep0__be_baseline_auto/decode_sparse/attempt-1/raw/pod-logs/fpm-glm52-nvfp4-pp4-1af10e-decode-sparse-a1-20260707-0.log",
+          "line": 393,
+          "text": "fpm-glm52-nvfp4-pp4-1af10e-decode-sparse-a1-20260707-0:1529:1529 [2] NCCL INFO NCCL version 2.28.9+cuda13.0"
+        }
+      },
+      "capacity": {
+        "aic_candidate": 184,
+        "capacity_eligible": 159,
+        "capacity_cancelled": 25,
+        "sparse_budget": 48,
+        "heldout": 111,
+        "available_physical_blocks": 31418,
+        "filtered_selected": 5,
+        "replacement_count": 5,
+        "repair_path": "derived/glm52_nvfp4__pp__w4__tp2_pp2_dp1_ep0__be_baseline_auto/decode_capacity/attempt-2/capacity-repair.json"
+      },
+      "sampled_points": {
+        "1": [
+          2,
+          4,
+          16,
+          64,
+          256,
+          1024,
+          4096,
+          16384,
+          65536,
+          131072
+        ],
+        "4": [
+          2,
+          4,
+          32,
+          256,
+          131072
+        ],
+        "16": [
+          2,
+          4,
+          32,
+          512,
+          8192,
+          65536
+        ],
+        "64": [
+          2,
+          16,
+          256,
+          2048,
+          16384
+        ],
+        "32": [
+          2,
+          8,
+          128,
+          32768
+        ],
+        "256": [
+          2,
+          8,
+          512,
+          4096
+        ],
+        "1024": [
+          2,
+          4,
+          16,
+          128,
+          1024
+        ],
+        "512": [
+          64,
+          2048
+        ],
+        "128": [
+          2,
+          4,
+          64
+        ],
+        "2": [
+          16,
+          16384
+        ],
+        "8": [
+          8,
+          2048
+        ]
+      },
+      "collection": {
+        "sparse_requested": 48,
+        "sparse_measured": 48,
+        "sparse_cancelled": 0,
+        "heldout_requested": 111,
+        "heldout_measured": 111,
+        "heldout_cancelled": 0,
+        "warmup_repeats": 2,
+        "measured_repeats": 5,
+        "high_cv_points": 1,
+        "high_cv_fraction": 0.020833333333333332
+      },
+      "timing": {
+        "capacity_probe": {
+          "path": "runs/glm52_nvfp4__pp__w4__tp2_pp2_dp1_ep0__be_baseline_auto/decode_probe/attempt-2/raw/resource-wall-clock.json",
+          "seconds": 298.535495,
+          "started_at_utc": "2026-07-07T07:42:33Z",
+          "finished_at_utc": "2026-07-07T07:47:31.535495+00:00"
+        },
+        "sparse": {
+          "path": "runs/glm52_nvfp4__pp__w4__tp2_pp2_dp1_ep0__be_baseline_auto/decode_sparse/attempt-1/raw/resource-wall-clock.json",
+          "seconds": 308.711061,
+          "started_at_utc": "2026-07-07T07:50:09Z",
+          "finished_at_utc": "2026-07-07T07:55:17.711061+00:00"
+        },
+        "heldout": {
+          "path": "runs/glm52_nvfp4__pp__w4__tp2_pp2_dp1_ep0__be_baseline_auto/decode_audit/attempt-1/raw/resource-wall-clock.json",
+          "seconds": 318.891445,
+          "started_at_utc": "2026-07-07T07:57:33Z",
+          "finished_at_utc": "2026-07-07T08:02:51.891445+00:00"
+        },
+        "formal_collection_seconds": 926.138001,
+        "successful_jobs_including_smoke_seconds": 1214.9061430000002
+      },
+      "accuracy": {
+        "heldout_count": 111,
+        "mape_pct": 6.044386154758444,
+        "median_ape_pct": 5.162989108705929,
+        "p90_ape_pct": 13.814673471961248,
+        "p95_ape_pct": 16.921221065682033,
+        "max_ape_pct": 22.508203645601583,
+        "aggregate_signed_latency_error_pct": 2.6729394336620427,
+        "nearest_distance_p95": 0.11601813484303544,
+        "regime_fallback_count": 0,
+        "acceptance_status": "passed"
+      },
+      "artifacts": {
+        "sparse_config": "derived/glm52_nvfp4__pp__w4__tp2_pp2_dp1_ep0__be_baseline_auto/decode_capacity/attempt-2/decode_capacity_sparse_48.json",
+        "heldout_config": "derived/glm52_nvfp4__pp__w4__tp2_pp2_dp1_ep0__be_baseline_auto/decode_capacity/attempt-2/decode_capacity_heldout_111.json",
+        "sparse_aggregate": "derived/glm52_nvfp4__pp__w4__tp2_pp2_dp1_ep0__be_baseline_auto/decode_sparse/attempt-1/aggregate.json",
+        "heldout_aggregate": "derived/glm52_nvfp4__pp__w4__tp2_pp2_dp1_ep0__be_baseline_auto/decode_audit/attempt-1/aggregate.json",
+        "accuracy": "derived/glm52_nvfp4__pp__w4__tp2_pp2_dp1_ep0__be_baseline_auto/accuracy/decode-only-capacity-attempt-2/accuracy.json",
+        "predictions": "derived/glm52_nvfp4__pp__w4__tp2_pp2_dp1_ep0__be_baseline_auto/accuracy/decode-only-capacity-attempt-2/point_predictions.csv"
+      }
+    }
+  ],
+  "timing": {
+    "formal_collection_total_seconds": 1783.688922,
+    "formal_collection_total_minutes": 29.728148700000002,
+    "successful_jobs_including_smoke_total_seconds": 2326.465558,
+    "successful_jobs_including_smoke_total_minutes": 38.77442596666666,
+    "definition": "formal collection = 11-bucket capacity probe + sparse + held-out; successful jobs including smoke also includes the earlier 3-point engine smoke"
+  },
+  "attempt_history": [
+    [
+      "DEP4",
+      "decode_probe",
+      "1",
+      "FAIL",
+      "vLLM config validation",
+      "max_cudagraph_capture_size 8192 did not equal largest explicit size 1024",
+      "yes"
+    ],
+    [
+      "DEP4",
+      "decode_probe",
+      "2",
+      "PASS",
+      "3-point smoke",
+      "engine and three forwards passed; capacity scan later superseded",
+      "yes"
+    ],
+    [
+      "DEP4",
+      "decode_sparse",
+      "1",
+      "FAIL",
+      "pre-measurement capacity gate",
+      "11 graph buckets reduced KV capacity; (B=256,P=2048) needed 8448 blocks but only 8426 were free",
+      "yes"
+    ],
+    [
+      "DEP4",
+      "decode_probe",
+      "3",
+      "PASS",
+      "11-bucket capacity probe",
+      "148/184 legal; authoritative capacity scan",
+      "yes"
+    ],
+    [
+      "DEP4",
+      "decode_sparse",
+      "2",
+      "PASS",
+      "48 points",
+      "48 measured, 0 cancelled",
+      "yes"
+    ],
+    [
+      "DEP4",
+      "decode_audit",
+      "1",
+      "PASS",
+      "100 held-out",
+      "100 measured, 0 cancelled",
+      "yes"
+    ],
+    [
+      "TP2PP2",
+      "decode_probe",
+      "1",
+      "PASS",
+      "3-point smoke",
+      "engine and three forwards passed; capacity scan later superseded",
+      "yes"
+    ],
+    [
+      "TP2PP2",
+      "decode_probe",
+      "2",
+      "PASS",
+      "11-bucket capacity probe",
+      "159/184 legal; authoritative capacity scan",
+      "yes"
+    ],
+    [
+      "TP2PP2",
+      "decode_sparse",
+      "1",
+      "PASS",
+      "48 points",
+      "48 measured, 0 cancelled",
+      "yes"
+    ],
+    [
+      "TP2PP2",
+      "decode_audit",
+      "1",
+      "PASS",
+      "111 held-out",
+      "111 measured, 0 cancelled; result copy retried once after transient EOF",
+      "yes"
+    ]
+  ],
+  "claim_boundary": "These results establish GLM-5.2 NVFP4 Decode-only viability for the two listed four-B200 topologies. They do not overturn the recorded mixed prefill+decode 131072-token DEP4 OOM."
+}

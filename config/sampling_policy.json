@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "name": "target-model-aic-attention-anchor-halton-maximin-v3",
+  "candidate_coordinates": "GLM-5.2 GlmMoeDsaForCausalLM vLLM DSA emitted cases only",
+  "prefill_projection": "AIC context (B,S,P) to native FPM (B,S,P=0), deduplicated over P",
+  "decode_projection": "AIC generation (B,KV) to FPM (B,S=1,P=KV)",
+  "latency_labels_are_input_to_sampling": false,
+  "maximum_budget_fraction": 0.5,
+  "phase_budget": {
+    "prefill": 48,
+    "decode": 48
+  },
+  "forced_anchors": {
+    "rule": "four global corners plus B=1 landmarks plus every-second-AIC-batch lower and upper boundaries",
+    "prefill_b1_length_landmarks": [1, 16, 32, 64, 128, 256, 512, 1024, 2048, 4096, 8192, 16384, 32768],
+    "decode_b1_length_landmarks": [2, 16, 64, 256, 1024, 4096, 16384, 65536, 131072]
+  },
+  "halton": {
+    "bases": [2, 3],
+    "points_per_phase": 12,
+    "mapping": "nearest unselected AIC candidate to each continuous Halton target"
+  },
+  "maximin": {
+    "rule": "fill remaining phase budget by farthest-first selection from unselected AIC candidates",
+    "coordinate": [
+      "normalized_log_batch",
+      "sqrt_normalized_log_length",
+      "normalized_log_batch_times_length"
+    ]
+  },
+  "geometric_coverage_targets": {
+    "maximum_nearest_selected_distance_lte": 0.25,
+    "p95_nearest_selected_distance_lte": 0.23
+  },
+  "replacement": {
+    "target": "48 successful points per phase",
+    "anchor": "same boundary role nearest legal unselected point then best coverage",
+    "halton": "next-nearest legal point to the original Halton target",
+    "maximin": "recompute farthest-first from surviving selected points",
+    "candidate_constraint": "replacement remains in the original target-model AIC set"
+  },
+  "same_points_across_backend_variants_when_feasible": true,
+  "fixed_32_plus_36": false
+}

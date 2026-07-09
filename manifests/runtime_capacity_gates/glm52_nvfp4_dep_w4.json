@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "status": "blocked_before_fpm_measurement",
+  "scope": {
+    "model_id": "glm52_nvfp4",
+    "weight_precision": "NVFP4",
+    "mode": "DEP",
+    "world_size": 4,
+    "tensor_parallel_size": 1,
+    "pipeline_parallel_size": 1,
+    "data_parallel_size": 4,
+    "expert_parallel_enabled": true,
+    "gpu": "NVIDIA B200 178.34 GiB"
+  },
+  "observed_common_state": {
+    "model_loading_gib_per_gpu": 131.08,
+    "failure_phase": "post_compile_moe_backend_preparation_before_kv_cache_and_before_any_fpm_point"
+  },
+  "tested_moe_backends": [
+    {
+      "backend": "FLASHINFER_TRTLLM",
+      "requested_workspace_gib": 27.84,
+      "free_gib": 15.25,
+      "result": "deterministic_cuda_oom",
+      "evidence": {
+        "path": "runs/glm52_nvfp4__dep__w4__tp1_pp1_dp4_ep1__be_baseline_auto/probe/attempt-1/failure-classification-v2.json",
+        "sha256": "c22bab76c66841b58a1cbf1e225d2453422914ff069ff2fcabbe2cd872309090"
+      }
+    },
+    {
+      "backend": "FLASHINFER_CUTLASS",
+      "requested_workspace_gib": 97.69,
+      "free_gib": 17.57,
+      "result": "deterministic_cuda_oom",
+      "evidence": {
+        "path": "runs/glm52_nvfp4__dep__w4__tp1_pp1_dp4_ep1__be_moe_flashinfer_cutlass/probe/attempt-1/failure-classification-v2.json",
+        "sha256": "785e83d8d47f7b9b259774905579ff5030ef2d764903ffbed846e9eecf3c4528"
+      }
+    },
+    {
+      "backend": "MARLIN",
+      "requested_workspace_gib": 96.0,
+      "free_gib": 18.07,
+      "result": "deterministic_cuda_oom",
+      "evidence": {
+        "path": "runs/glm52_nvfp4__dep__w4__tp1_pp1_dp4_ep1__be_moe_marlin/probe/attempt-1/failure-classification-v2.json",
+        "sha256": "9b8602b912584e5d52d5555fb9c670f00cafce5956f9a1e83c7188e7baccada0"
+      }
+    }
+  ],
+  "propagation_rule": {
+    "reason": "Every currently declared NVFP4 MoE backend for this exact model/topology failed before FPM; changing only Attention or EP communication cannot bypass the mandatory MoE initialization.",
+    "applies_only_to_exact_scope": true,
+    "does_not_apply_to": [
+      "GLM-5.2 FP8",
+      "NVFP4 DEP with another world size or TP/PP factorization",
+      "a future MoE backend not present in the frozen matrix"
+    ]
+  },
+  "blocked_candidate_ids": [
+    "glm52_nvfp4__dep__w4__tp1_pp1_dp4_ep1__be_baseline_auto",
+    "glm52_nvfp4__dep__w4__tp1_pp1_dp4_ep1__be_prefill_flash_attn_fa2",
+    "glm52_nvfp4__dep__w4__tp1_pp1_dp4_ep1__be_prefill_flashinfer",
+    "glm52_nvfp4__dep__w4__tp1_pp1_dp4_ep1__be_prefill_trtllm_ragged",
+    "glm52_nvfp4__dep__w4__tp1_pp1_dp4_ep1__be_prefill_tokenspeed_mla",
+    "glm52_nvfp4__dep__w4__tp1_pp1_dp4_ep1__be_decode_flashinfer_mla_sparse_explicit",
+    "glm52_nvfp4__dep__w4__tp1_pp1_dp4_ep1__be_decode_flashmla_sparse",
+    "glm52_nvfp4__dep__w4__tp1_pp1_dp4_ep1__be_moe_flashinfer_trtllm_explicit",
+    "glm52_nvfp4__dep__w4__tp1_pp1_dp4_ep1__be_moe_flashinfer_cutlass",
+    "glm52_nvfp4__dep__w4__tp1_pp1_dp4_ep1__be_moe_marlin",
+    "glm52_nvfp4__dep__w4__tp1_pp1_dp4_ep1__be_ep_allgather_reducescatter",
+    "glm52_nvfp4__dep__w4__tp1_pp1_dp4_ep1__be_ep_deepep_high_throughput",
+    "glm52_nvfp4__dep__w4__tp1_pp1_dp4_ep1__be_ep_deepep_low_latency",
+    "glm52_nvfp4__dep__w4__tp1_pp1_dp4_ep1__be_ep_deepep_v2",
+    "glm52_nvfp4__dep__w4__tp1_pp1_dp4_ep1__be_ep_flashinfer_nvlink_two_sided",
+    "glm52_nvfp4__dep__w4__tp1_pp1_dp4_ep1__be_ep_flashinfer_nvlink_one_sided",
+    "glm52_nvfp4__dep__w4__tp1_pp1_dp4_ep1__be_ep_nixl"
+  ]
+}

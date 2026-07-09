@@ -1,0 +1,135 @@
+{
+  "allow_runtime_capacity_filter": true,
+  "counts": {
+    "prefill": 9,
+    "decode": 0,
+    "total": 9
+  },
+  "cudagraph_capture_limit": 8192,
+  "decode_policy": "group_aware_synthetic_external_prefix_from_AIC_generation",
+  "eager_forward_token_counts": [
+    32768,
+    65536
+  ],
+  "measured_repeats": 5,
+  "model_id": "glm52_nvfp4",
+  "prefill_policy": "native_vllm_requests_p0_projected_from_AIC_context",
+  "purpose": "glm52_nvfp4_prefill_oom_subdomain_boundary_probe_65536",
+  "required_cudagraph_capture_sizes": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024,
+    1536,
+    2048,
+    3072,
+    4096,
+    6144,
+    8192
+  ],
+  "runtime_constraints": {
+    "max_batch_size": 1024,
+    "max_decode_prefix_length": 131072,
+    "max_fresh_tokens_per_forward": 131072,
+    "max_model_len": 131074,
+    "max_total_logical_tokens": 33554432,
+    "scheduler_block_size": 64
+  },
+  "runtime_length_derivation": {
+    "case_output_tokens": 1,
+    "derived_max_model_len": 131074,
+    "max_aic_input_tokens_per_request": 131073,
+    "model_capability_max_position_embeddings": 1048576,
+    "policy": "max_aic_candidate_prefix_plus_suffix_plus_case_output_tokens"
+  },
+  "schema_version": 1,
+  "shapes": [
+    {
+      "batch_size": 1,
+      "point_type": "prefill",
+      "prefix_length": 0,
+      "suffix_length": 32768
+    },
+    {
+      "batch_size": 2,
+      "point_type": "prefill",
+      "prefix_length": 0,
+      "suffix_length": 32768
+    },
+    {
+      "batch_size": 4,
+      "point_type": "prefill",
+      "prefix_length": 0,
+      "suffix_length": 16384
+    },
+    {
+      "batch_size": 8,
+      "point_type": "prefill",
+      "prefix_length": 0,
+      "suffix_length": 8192
+    },
+    {
+      "batch_size": 16,
+      "point_type": "prefill",
+      "prefix_length": 0,
+      "suffix_length": 4096
+    },
+    {
+      "batch_size": 32,
+      "point_type": "prefill",
+      "prefix_length": 0,
+      "suffix_length": 2048
+    },
+    {
+      "batch_size": 64,
+      "point_type": "prefill",
+      "prefix_length": 0,
+      "suffix_length": 1024
+    },
+    {
+      "batch_size": 128,
+      "point_type": "prefill",
+      "prefix_length": 0,
+      "suffix_length": 512
+    },
+    {
+      "batch_size": 256,
+      "point_type": "prefill",
+      "prefix_length": 0,
+      "suffix_length": 256
+    }
+  ],
+  "source": {
+    "method": "coordinate_only_aic_workload_subdomain_boundary_scan",
+    "latency_labels_used": false,
+    "latency_fields_read_by_algorithm": [],
+    "input_path": "config/experiments/fpm_modeling_v2/glm52_nvfp4/prefill_only/prefill_only_full_122.json",
+    "input_sha256": "3d4b69f5bf26976b57d824a0cc546e34a44d469f8f1f51367b3b34c736f7a0ce",
+    "observed_failure_evidence": "runs/glm52_nvfp4__pp4__w4__tp1_pp4_dp1_ep0__phase_prefill__be_baseline_auto/probe/attempt-2/failure-classification-v2.json",
+    "filter": {
+      "max_workload": 65536,
+      "max_batch_size": null,
+      "max_length": null,
+      "workload_definition": "B*ISL"
+    },
+    "scheduler_modified": false,
+    "role": "per_batch_upper_boundary_probe"
+  },
+  "warmup_repeats": 2,
+  "engine_envelope": {
+    "phase_scope": "prefill_only",
+    "max_num_batched_tokens": 65536,
+    "max_num_seqs": 256,
+    "derived_from_case_shapes": false,
+    "derived_from_complete_phase_domain": true,
+    "complete_phase_domain_shape_count": 110,
+    "derivation": "max(B*S) scheduled fresh tokens and max(B) sequences over this frozen case list"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aiconfigurator.nvidia.com/schemas/aic_fpm_tuning_iterations_v1.json",
+  "title": "AIC ForwardPassPerfModel tuning iterations",
+  "description": "Direct input to RustForwardPassPerfModel.tune_with_fpms at AIC commit 2cd0c07f2dd8ef0efa7e3ba4cfafe04d7b087413.",
+  "type": "array",
+  "items": {
+    "type": "array",
+    "minItems": 1,
+    "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["version", "worker_id", "dp_rank", "counter_id", "wall_time", "scheduled_requests", "queued_requests"],
+      "properties": {
+        "version": {"const": 1},
+        "worker_id": {"type": "string"},
+        "dp_rank": {"type": "integer", "minimum": 0},
+        "counter_id": {"type": "integer", "minimum": 0},
+        "wall_time": {"type": "number", "exclusiveMinimum": 0},
+        "scheduled_requests": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["num_prefill_requests", "sum_prefill_tokens", "var_prefill_length", "sum_prefill_kv_tokens", "num_decode_requests", "sum_decode_kv_tokens", "var_decode_kv_tokens"],
+          "properties": {
+            "num_prefill_requests": {"type": "integer", "minimum": 0},
+            "sum_prefill_tokens": {"type": "integer", "minimum": 0},
+            "var_prefill_length": {"type": "number", "minimum": 0},
+            "sum_prefill_kv_tokens": {"type": "integer", "minimum": 0},
+            "num_decode_requests": {"type": "integer", "minimum": 0},
+            "sum_decode_kv_tokens": {"type": "integer", "minimum": 0},
+            "var_decode_kv_tokens": {"type": "number", "minimum": 0}
+          }
+        },
+        "queued_requests": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["num_prefill_requests", "sum_prefill_tokens", "var_prefill_length", "num_decode_requests", "sum_decode_kv_tokens", "var_decode_kv_tokens"],
+          "properties": {
+            "num_prefill_requests": {"type": "integer", "minimum": 0},
+            "sum_prefill_tokens": {"type": "integer", "minimum": 0},
+            "var_prefill_length": {"type": "number", "minimum": 0},
+            "num_decode_requests": {"type": "integer", "minimum": 0},
+            "sum_decode_kv_tokens": {"type": "integer", "minimum": 0},
+            "var_decode_kv_tokens": {"type": "number", "minimum": 0}
+          }
+        }
+      }
+    }
+  }
+}

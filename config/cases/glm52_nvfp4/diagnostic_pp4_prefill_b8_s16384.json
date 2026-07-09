@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "model_id": "glm52_nvfp4",
+  "purpose": "diagnostic_exact_retry_of_pp4_audit_failure_prefill_b8_s16384",
+  "source": {
+    "method": "exact_point_extracted_from_capacity_eligible_heldout_177",
+    "latency_labels_used": false,
+    "source_path": "derived/glm52_nvfp4__pp__w4__tp2_pp2_dp1_ep0__be_baseline_auto/capacity-design/attempt-2/capacity_eligible_heldout_177.json",
+    "original_zero_based_case_index": 42
+  },
+  "counts": {
+    "prefill": 1,
+    "decode": 0,
+    "total": 1
+  },
+  "warmup_repeats": 2,
+  "measured_repeats": 5,
+  "allow_runtime_capacity_filter": false,
+  "cudagraph_capture_limit": 8192,
+  "eager_forward_token_counts": [
+    131072
+  ],
+  "prefill_policy": "native_vllm_requests_p0_projected_from_AIC_context",
+  "decode_policy": "group_aware_synthetic_external_prefix_from_AIC_generation",
+  "runtime_constraints": {
+    "max_batch_size": 1024,
+    "max_decode_prefix_length": 131072,
+    "max_fresh_tokens_per_forward": 131072,
+    "max_model_len": 131074,
+    "max_total_logical_tokens": 33554432,
+    "scheduler_block_size": 64
+  },
+  "runtime_length_derivation": {
+    "case_output_tokens": 1,
+    "derived_max_model_len": 131074,
+    "max_aic_input_tokens_per_request": 131073,
+    "model_capability_max_position_embeddings": 1048576,
+    "policy": "max_aic_candidate_prefix_plus_suffix_plus_case_output_tokens"
+  },
+  "required_cudagraph_capture_sizes": [
+    1,
+    2,
+    4,
+    8,
+    10,
+    16,
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024,
+    1536,
+    2048,
+    3072,
+    4096,
+    6144,
+    8192
+  ],
+  "shapes": [
+    {
+      "point_type": "prefill",
+      "batch_size": 8,
+      "suffix_length": 16384,
+      "prefix_length": 0
+    }
+  ]
+}

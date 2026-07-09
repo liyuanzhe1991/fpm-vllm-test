@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-07-07T12:44:11.876705+00:00",
+  "run_id": "fpm-glm52-nvfp4-bf16kv-dep44-e6322d-probe-a1-2026070",
+  "candidate_id": "glm52_nvfp4_bf16kv__dep4__w4__tp1_pp1_dp4_ep1__phase_decode__be_baseline_auto",
+  "stage": "probe",
+  "timing_boundary": "Dynamo scheduler schedule-to-update_from_output engine wall time",
+  "topology_aggregation": "maximum DP-rank wall time at each measured repeat, then summary over repeat maxima",
+  "topology": {
+    "world_size": 4,
+    "tensor_parallel_size": 1,
+    "pipeline_parallel_size": 1,
+    "data_parallel_size": 4,
+    "expert_parallel_enabled": true,
+    "nodes": 1,
+    "gpus_per_node": 4
+  },
+  "source": {
+    "case_config": {
+      "path": "/Users/yuanzhe/Desktop/codex_workspace/fpm/campaigns/glm52_aic_fpm_b200_nvfp4_fp8_w4_w8_w16_20260707/config/experiments/fpm_modeling_v2/runtime_capacity/glm52_nvfp4_bf16kv/dep4/w4/decode/baseline_auto/decode_capacity_discovery_probe.json",
+      "sha256": "0398fec16dacc4e894a7aeb8e8aff5c4920ddf1f23f71390af64590ac7cd64d7"
+    },
+    "run_spec": {
+      "path": "/Users/yuanzhe/Desktop/codex_workspace/fpm/campaigns/glm52_aic_fpm_b200_nvfp4_fp8_w4_w8_w16_20260707/runs/glm52_nvfp4_bf16kv__dep4__w4__tp1_pp1_dp4_ep1__phase_decode__be_baseline_auto/probe/attempt-1/control/run-spec.json",
+      "sha256": "5d22f994560111ac3bff709bd43d37d28d1191a5191576e79b3d55dc50b00ad0"
+    },
+    "benchmarks": [
+      {
+        "dp_rank": 0,
+        "path": "/Users/yuanzhe/Desktop/codex_workspace/fpm/campaigns/glm52_aic_fpm_b200_nvfp4_fp8_w4_w8_w16_20260707/runs/glm52_nvfp4_bf16kv__dep4__w4__tp1_pp1_dp4_ep1__phase_decode__be_baseline_auto/probe/attempt-1/raw/artifacts/benchmark.json",
+        "sha256": "828f3be4ad7fef8b3a1d7f3ebd0e52460f9f6fb5517b790ba1687f381c3b66da",
+        "verdict": {
+          "dp_rank": 0,
+          "requested_points": 3,
+          "measured_points": 2,
+          "cancelled_points": 1,
+          "measured_observations": 10,
+          "decode_allocation_checks": 14,
+          "available_physical_blocks": 4351
+        }
+      },
+      {
+        "dp_rank": 1,
+        "path": "/Users/yuanzhe/Desktop/codex_workspace/fpm/campaigns/glm52_aic_fpm_b200_nvfp4_fp8_w4_w8_w16_20260707/runs/glm52_nvfp4_bf16kv__dep4__w4__tp1_pp1_dp4_ep1__phase_decode__be_baseline_auto/probe/attempt-1/raw/artifacts/benchmark_dp1.json",
+        "sha256": "95eb91f8e38c876477e9dba08bb4dedb68c2d42cc874be5125690867a38c9dc8",
+        "verdict": {
+          "dp_rank": 1,
+          "requested_points": 3,
+          "measured_points": 2,
+          "cancelled_points": 1,
+          "measured_observations": 10,
+          "decode_allocation_checks": 14,
+          "available_physical_blocks": 4351
+        }
+      },
+      {
+        "dp_rank": 2,
+        "path": "/Users/yuanzhe/Desktop/codex_workspace/fpm/campaigns/glm52_aic_fpm_b200_nvfp4_fp8_w4_w8_w16_20260707/runs/glm52_nvfp4_bf16kv__dep4__w4__tp1_pp1_dp4_ep1__phase_decode__be_baseline_auto/probe/attempt-1/raw/artifacts/benchmark_dp2.json",
+        "sha256": "b2ba24f6b24e50066eeeb9926e26c7a65adf3b5828a2ab678a3cce43abc3f553",
+        "verdict": {
+          "dp_rank": 2,
+          "requested_points": 3,
+          "measured_points": 2,
+          "cancelled_points": 1,
+          "measured_observations": 10,
+          "decode_allocation_checks": 14,
+          "available_physical_blocks": 4351
+        }
+      },
+      {
+        "dp_rank": 3,
+        "path": "/Users/yuanzhe/Desktop/codex_workspace/fpm/campaigns/glm52_aic_fpm_b200_nvfp4_fp8_w4_w8_w16_20260707/runs/glm52_nvfp4_bf16kv__dep4__w4__tp1_pp1_dp4_ep1__phase_decode__be_baseline_auto/probe/attempt-1/raw/artifacts/benchmark_dp3.json",
+        "sha256": "9226d4c2ae529b394ee15c4dd3b524add4e962a9be746d51b50e07ece5b6a574",
+        "verdict": {
+          "dp_rank": 3,
+          "requested_points": 3,
+          "measured_points": 2,
+          "cancelled_points": 1,
+          "measured_observations": 10,
+          "decode_allocation_checks": 14,
+          "available_physical_blocks": 4351
+        }
+      }
+    ]
+  },
+  "requested_counts": {
+    "prefill": 0,
+    "decode": 3,
+    "total": 3
+  },
+  "measured_point_count": 2,
+  "cancelled_points": [
+    [
+      "decode",
+      1024,
+      1,
+      32768
+    ]
+  ],
+  "measurement_quality": {
+    "high_cv_point_count": 0,
+    "by_phase": {
+      "prefill": {
+        "points": 0,
+        "high_cv_points": 0,
+        "high_cv_fraction": NaN
+      },
+      "decode": {
+        "points": 2,
+        "high_cv_points": 0,
+        "high_cv_fraction": 0.0
+      }
+    }
+  },
+  "results": [
+    {
+      "point": {
+        "point_type": "decode",
+        "local_batch_size": 1,
+        "global_batch_size": 4,
+        "suffix_length": 1,
+        "prefix_length": 2
+      },
+      "topology_wall_times_seconds": [
+        0.03178715892136097,
+        0.03164180088788271,
+        0.0316746118478477,
+        0.03157751029357314,
+        0.03193890769034624
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.03157751029357314,
+        "median_seconds": 0.0316746118478477,
+        "mean_seconds": 0.03172399792820215,
+        "max_seconds": 0.03193890769034624,
+        "std_seconds": 0.00012714517874531627,
+        "cv_percent": 0.400785484329786
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.031431421637535095,
+          0.03136595478281379,
+          0.031397438142448664,
+          0.03130346117541194,
+          0.03162946878001094
+        ],
+        "1": [
+          0.03178715892136097,
+          0.03161174990236759,
+          0.0316746118478477,
+          0.03157360479235649,
+          0.03193890769034624
+        ],
+        "2": [
+          0.03177732042968273,
+          0.03164180088788271,
+          0.03165191970765591,
+          0.03157751029357314,
+          0.031933289021253586
+        ],
+        "3": [
+          0.03168524336069822,
+          0.03153770603239536,
+          0.031628211960196495,
+          0.03153026197105646,
+          0.03187396377325058
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.031397438142448664,
+        "1": 0.0316746118478477,
+        "2": 0.03165191970765591,
+        "3": 0.031628211960196495
+      },
+      "rank_median_skew_pct": 0.8750658310525452
+    },
+    {
+      "point": {
+        "point_type": "decode",
+        "local_batch_size": 32,
+        "global_batch_size": 128,
+        "suffix_length": 1,
+        "prefix_length": 2
+      },
+      "topology_wall_times_seconds": [
+        0.03736775042489171,
+        0.037395191844552755,
+        0.034104600083082914,
+        0.037395068909972906,
+        0.03735054284334183
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.034104600083082914,
+        "median_seconds": 0.03736775042489171,
+        "mean_seconds": 0.036722630821168424,
+        "max_seconds": 0.037395191844552755,
+        "std_seconds": 0.001309125591355493,
+        "cv_percent": 3.56490143021251
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.03703283006325364,
+          0.03711225092411041,
+          0.034104600083082914,
+          0.037115360144525766,
+          0.03703059908002615
+        ],
+        "1": [
+          0.037276401184499264,
+          0.037329431623220444,
+          0.03307240782305598,
+          0.03735662717372179,
+          0.03731089411303401
+        ],
+        "2": [
+          0.03736775042489171,
+          0.03736491594463587,
+          0.033405656926333904,
+          0.037395068909972906,
+          0.03735054284334183
+        ],
+        "3": [
+          0.03729154169559479,
+          0.037395191844552755,
+          0.033680842723697424,
+          0.037342249881476164,
+          0.03728819964453578
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.03703283006325364,
+        "1": 0.03731089411303401,
+        "2": 0.03736491594463587,
+        "3": 0.03729154169559479
+      },
+      "rank_median_skew_pct": 0.8887638925089069
+    }
+  ]
+}

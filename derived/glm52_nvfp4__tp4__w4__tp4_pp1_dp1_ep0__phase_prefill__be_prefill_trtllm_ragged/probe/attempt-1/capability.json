@@ -1,0 +1,359 @@
+{
+  "schema_version": 2,
+  "generated_at": "2026-07-07T13:37:48.873478+00:00",
+  "status": "passed",
+  "run_id": "fpm-glm52-nvfp4-tp44-4a8a9f-probe-a1-20260707t133011",
+  "candidate_id": "glm52_nvfp4__tp4__w4__tp4_pp1_dp1_ep0__phase_prefill__be_prefill_trtllm_ragged",
+  "model_id": "glm52_nvfp4",
+  "backend_variant": {
+    "id": "prefill_trtllm_ragged",
+    "axis": "prefill_attention",
+    "runtime_args": [
+      "--attention-config",
+      "{\"mla_prefill_backend\":\"TRTLLM_RAGGED\"}"
+    ],
+    "expected_markers": [
+      "Using TRTLLM_RAGGED MLA prefill backend"
+    ],
+    "forbidden_markers": [
+      "Using FLASH_ATTN MLA prefill backend"
+    ],
+    "static_status": "eligible_for_runtime_probe",
+    "static_reason": null,
+    "static_evidence": null
+  },
+  "backend_contract_sha256": "8cfe01138e1d4926def3c74a0b2605541f41a1b5e6971189e7fb214d5f2c9b8a",
+  "backend_contract_model_id": "glm52_nvfp4",
+  "source_log_sha256": {
+    "fpm-glm52-nvfp4-tp44-4a8a9f-probe-a1-20260707t133011-0.log": "74f4d9714578953c0b3917a24faeae85948849d5ccd7954fcb304ba7ac17fef7"
+  },
+  "marker_checks": [
+    {
+      "kind": "required_log_marker",
+      "marker": "Using TRTLLM_RAGGED MLA prefill backend",
+      "accepted_aliases": [],
+      "observed": {
+        "Using TRTLLM_RAGGED MLA prefill backend": 312
+      },
+      "count": 312,
+      "pass": true
+    },
+    {
+      "kind": "forbidden_log_marker",
+      "marker": "Using FLASH_ATTN MLA prefill backend",
+      "count": 0,
+      "pass": true
+    },
+    {
+      "kind": "required_log_marker",
+      "marker": "all-reduce backends (in dispatch order) for group 'tp:",
+      "accepted_aliases": [],
+      "observed": {
+        "all-reduce backends (in dispatch order) for group 'tp:": 1
+      },
+      "count": 1,
+      "pass": true
+    }
+  ],
+  "resolved_config_gate": {
+    "name": "resolved_runtime_configuration",
+    "expected_file_count": 1,
+    "observed_file_count": 1,
+    "files": [
+      {
+        "path": "/Users/yuanzhe/Desktop/codex_workspace/fpm/campaigns/glm52_aic_fpm_b200_nvfp4_fp8_w4_w8_w16_20260707/runs/glm52_nvfp4__tp4__w4__tp4_pp1_dp1_ep0__phase_prefill__be_prefill_trtllm_ragged/probe/attempt-1/raw/artifacts/resolved-config-node0.json",
+        "sha256": "cbcf64eace629f052e3215eea3afecd231ad0e2e3f19f521e59b3b2de0048ab7",
+        "pass": true,
+        "comparisons": [
+          {
+            "field": "vllm_version",
+            "actual": "0.24.0",
+            "expected": "0.24.0",
+            "pass": true
+          },
+          {
+            "field": "model",
+            "actual": "/model-cache/models--nvidia--GLM-5.2-NVFP4",
+            "expected": "/model-cache/models--nvidia--GLM-5.2-NVFP4",
+            "pass": true
+          },
+          {
+            "field": "tensor_parallel_size",
+            "actual": 4,
+            "expected": 4,
+            "pass": true
+          },
+          {
+            "field": "pipeline_parallel_size",
+            "actual": 1,
+            "expected": 1,
+            "pass": true
+          },
+          {
+            "field": "data_parallel_size",
+            "actual": 1,
+            "expected": 1,
+            "pass": true
+          },
+          {
+            "field": "enable_expert_parallel",
+            "actual": false,
+            "expected": false,
+            "pass": true
+          },
+          {
+            "field": "kv_cache_dtype",
+            "actual": "fp8_e4m3",
+            "expected": "fp8_e4m3",
+            "pass": true
+          },
+          {
+            "field": "block_size",
+            "actual": 64,
+            "expected": 64,
+            "pass": true
+          },
+          {
+            "field": "max_model_len",
+            "actual": 131074,
+            "expected": 131074,
+            "pass": true
+          },
+          {
+            "field": "cudagraph_mode",
+            "actual": "FULL_AND_PIECEWISE",
+            "expected": "FULL_AND_PIECEWISE",
+            "pass": true
+          },
+          {
+            "field": "max_cudagraph_capture_size",
+            "actual": 8192,
+            "expected": 8192,
+            "pass": true
+          },
+          {
+            "field": "attention_config.mla_prefill_backend",
+            "actual": "MLAPrefillBackendEnum.TRTLLM_RAGGED",
+            "expected": "TRTLLM_RAGGED",
+            "pass": true
+          },
+          {
+            "field": "gpu_product",
+            "actual": [
+              "NVIDIA B200"
+            ],
+            "expected": [
+              "NVIDIA B200"
+            ],
+            "pass": true
+          }
+        ],
+        "selected": {
+          "attention_backend": null,
+          "attention_config": {
+            "mla_prefill_backend": "TRTLLM_RAGGED",
+            "flash_attn_version": null
+          },
+          "moe_backend": "auto",
+          "kernel_moe_backend": "auto",
+          "all2all_backend": "allgather_reducescatter",
+          "disable_custom_all_reduce": false,
+          "cudagraph_mode": "FULL_AND_PIECEWISE"
+        }
+      }
+    ],
+    "pass": true
+  },
+  "fpm_check": {
+    "name": "validated_nonempty_fpm_forwards",
+    "measured_point_count": 3,
+    "pass": true
+  },
+  "runtime_capacity_check": {
+    "name": "probe_runtime_capacity_partition",
+    "cancelled_point_count": 0,
+    "measured_by_phase": {
+      "prefill": 3
+    },
+    "minimum_measured_per_phase": 2,
+    "mandatory_anchor_pass": {
+      "prefill": true
+    },
+    "pass": true
+  },
+  "outcome": "passed_without_runtime_capacity_cancellations",
+  "runtime_evidence": {
+    "schema_version": 2,
+    "configuration": {
+      "architecture": "GlmMoeDsaForCausalLM",
+      "parallel_mode": "TP-only",
+      "topology": {
+        "world_size": 4,
+        "tensor_parallel_size": 4,
+        "pipeline_parallel_size": 1,
+        "data_parallel_size": 1,
+        "expert_parallel_enabled": false,
+        "nodes": 1,
+        "gpus_per_node": 4
+      },
+      "precision": {
+        "weights": "NVFP4",
+        "kv_cache": "fp8_e4m3",
+        "moe": "NVFP4",
+        "activations": "not_separately_recorded"
+      },
+      "block_size": 64,
+      "cudagraph_mode": "FULL_AND_PIECEWISE",
+      "max_cudagraph_capture_size": 8192,
+      "resolved_config_files": 1
+    },
+    "backends": {
+      "attention": {
+        "prefill": {
+          "backend": "TRTLLM_RAGGED",
+          "implementation": null,
+          "source": "runtime_log_marker"
+        },
+        "decode": {
+          "backend": "FLASHINFER_MLA_SPARSE",
+          "source": "runtime_log_marker"
+        }
+      },
+      "moe": {
+        "backend": "FLASHINFER_TRTLLM",
+        "precision": [
+          "NvFp4"
+        ],
+        "source": "runtime_log_marker"
+      },
+      "communication": {
+        "configured_all2all_backend": "allgather_reducescatter",
+        "disable_custom_all_reduce": false,
+        "library": "NCCL",
+        "versions": [
+          "2.28.9+cuda13.0"
+        ],
+        "group_dispatch_order": {
+          "ep": [
+            "PYNCCL"
+          ],
+          "tp": [
+            "CUSTOM",
+            "SYMM_MEM",
+            "PYNCCL"
+          ]
+        },
+        "dispatch_semantics": "ordered vLLM dispatch list; not one-kernel proof"
+      }
+    },
+    "validation_scope": {
+      "level": "integrated_FPM_forward_plus_resolved_config_plus_runtime_log_markers",
+      "isolated_backend_microbenchmark": false,
+      "profiler_kernel_boundary_verified": false
+    }
+  },
+  "resolved_semantics": {
+    "contract": {
+      "schema_version": 3,
+      "runtime_image": "nvcr.io/nvidia/ai-dynamo/vllm-runtime-nightly@sha256:67c4e55999cfd1f79cb5b5d59fcc20def55e6f465f819f4dbdb69c08613a6b4c",
+      "source_inventory": "inventory/runtime_source/fpm-runtime-src-20260706t034649z/inventory.json",
+      "architecture": "GlmMoeDsaForCausalLM",
+      "baseline": {
+        "prefill_attention_backend": "FLASH_ATTN_MLA",
+        "prefill_attention_implementation": "FA2",
+        "decode_attention_backend": "FLASHINFER_MLA_SPARSE",
+        "kv_cache_dtype": "fp8_e4m3",
+        "block_size": 64
+      },
+      "models": {
+        "glm52_nvfp4": {
+          "architecture": "GlmMoeDsaForCausalLM",
+          "weight_precision": "NVFP4",
+          "attention": {
+            "decode_backend": "FLASHINFER_MLA_SPARSE",
+            "prefill_backend": "FLASH_ATTN",
+            "prefill_implementation": "FA2",
+            "supported_block_sizes": [
+              32,
+              64
+            ],
+            "selected_block_size": 64,
+            "required_log_markers": [
+              "Using FLASHINFER_MLA_SPARSE attention backend",
+              "Using FLASH_ATTN MLA prefill backend"
+            ]
+          },
+          "moe": {
+            "precision": "NVFP4",
+            "auto_backend_requires_runtime_observation": true,
+            "required_log_marker": "Using 'FLASHINFER_TRTLLM' NvFp4 MoE backend"
+          }
+        },
+        "glm52_fp8": {
+          "architecture": "GlmMoeDsaForCausalLM",
+          "weight_precision": "FP8",
+          "attention": {
+            "decode_backend": "FLASHINFER_MLA_SPARSE",
+            "prefill_backend": "FLASH_ATTN",
+            "prefill_implementation": "FA2",
+            "supported_block_sizes": [
+              32,
+              64
+            ],
+            "selected_block_size": 64
+          },
+          "moe": {
+            "precision": "FP8",
+            "auto_backend_requires_runtime_observation": true
+          }
+        }
+      },
+      "communication": {
+        "tp_log_marker": "all-reduce backends (in dispatch order) for group 'tp:",
+        "dp_log_marker": "all-reduce backends (in dispatch order) for group 'dp:",
+        "ep_log_marker": "all-reduce backends (in dispatch order) for group 'ep:",
+        "ep_enabled_marker": "Expert parallelism is enabled."
+      },
+      "marker_aliases": {
+        "Using FLASHINFER_MLA_SPARSE attention backend": [
+          "Using AttentionBackendEnum.FLASHINFER_MLA_SPARSE backend."
+        ],
+        "Using FLASHMLA_SPARSE attention backend": [
+          "Using AttentionBackendEnum.FLASHMLA_SPARSE backend."
+        ],
+        "Fp8 MoE backend": [
+          "FP8 MoE backend"
+        ]
+      },
+      "evidence_boundary": {
+        "log_marker_proves_selection_not_accuracy": true,
+        "resolved_engine_args_must_match_requested_backend": true,
+        "fpm_is_composite_forward_latency": true,
+        "ordered_communication_dispatch_is_not_one_kernel_claim": true,
+        "profiler_required_for_kernel_boundary": true
+      }
+    },
+    "variant": {
+      "id": "prefill_trtllm_ragged",
+      "axis": "prefill_attention",
+      "runtime_args": [
+        "--attention-config",
+        "{\"mla_prefill_backend\":\"TRTLLM_RAGGED\"}"
+      ],
+      "expected_markers": [
+        "Using TRTLLM_RAGGED MLA prefill backend"
+      ],
+      "forbidden_markers": [
+        "Using FLASH_ATTN MLA prefill backend"
+      ],
+      "static_status": "eligible_for_runtime_probe",
+      "static_reason": null,
+      "static_evidence": null
+    }
+  },
+  "limitations": [
+    "FPM validates the composite forward but does not isolate attention, MoE, or communication latency.",
+    "Resolved EngineArgs and positive log markers prove selection, not numerical equivalence.",
+    "Representative Nsight/NVTX evidence remains required before a kernel-boundary claim."
+  ]
+}

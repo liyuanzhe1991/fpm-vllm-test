@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "runtime_image": "nvcr.io/nvidia/ai-dynamo/vllm-runtime-nightly@sha256:67c4e55999cfd1f79cb5b5d59fcc20def55e6f465f819f4dbdb69c08613a6b4c",
+  "observed_on": "2026-07-05",
+  "evidence": {
+    "runtime_source_inventory": "inventory/runtime_source/fpm-runtime-src-20260705t051627z/inventory.json",
+    "model_tensor_inventory": "inventory/model_cache/fpm-cache-layout-20260705t051237z/inventory.json"
+  },
+  "vllm_expert_parallel_semantics": {
+    "enabled_when": "enable_expert_parallel and flattened TP x DP x PCP size > 1",
+    "ep_size": "flattened TP across attention-DP and PCP; PCP is 1 in this campaign",
+    "ownership": "each EP device owns a full set of local experts; expert tensor parallel size becomes 1",
+    "placement": "global routed experts are distributed as evenly as possible across EP ranks",
+    "source_files": {
+      "/usr/local/lib/python3.12/dist-packages/vllm/model_executor/layers/fused_moe/config.py": "dbb83992fc5cc99a29b5112c3f4aabac30bf2959201529e2fb76f32c0c2d069a",
+      "/usr/local/lib/python3.12/dist-packages/vllm/model_executor/layers/fused_moe/expert_map_manager.py": "308c00f63fcb6f44518ec3a56d8f902c7bba75928c2e3aea30fbe1f3f473973b"
+    }
+  },
+  "static_formula": {
+    "routed_expert_bytes_per_gpu": "routed_expert_tensor_bytes / (TP * DP * PP) when EP enabled; otherwise / (TP * PP)",
+    "other_tensor_bytes_per_gpu": "other_tensor_bytes / (TP * PP)",
+    "purpose": "deterministic impossible-configuration cancellation only",
+    "not_claimed": "peak GPU memory or guaranteed model-load success"
+  }
+}

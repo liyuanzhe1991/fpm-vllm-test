@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "candidates": {
+    "glm52_nvfp4__pp__w4__tp2_pp2_dp1_ep0": {
+      "gpu_memory_utilization": 0.88,
+      "reason": "The PP4 baseline reached KV allocation but FlashInfer TRTLLM prepare_moe was short by 0.32 GiB at 0.90; reserving an additional 3.57 GiB preserves more than 23 GiB KV capacity while covering the observed shortfall.",
+      "latency_observations_used": false,
+      "evidence": "runs/glm52_nvfp4__pp__w4__tp2_pp2_dp1_ep0__be_baseline_auto/probe/attempt-1/failure-classification-v2.json"
+    },
+    "glm52_nvfp4__pp4__w4__tp1_pp4_dp1_ep0__phase_prefill": {
+      "gpu_memory_utilization": 0.88,
+      "reason": "The true TP1xPP4 probe loaded the engine and completed the two smaller probe shapes, then PP rank 1 was 1.55 GiB short while allocating a 9.00 GiB workspace for B=256,S=512. Lowering the KV reservation from 0.90 to 0.88 releases about 3.57 GiB per B200 without changing the AIC candidate domain.",
+      "latency_observations_used": false,
+      "evidence": "runs/glm52_nvfp4__pp4__w4__tp1_pp4_dp1_ep0__phase_prefill__be_baseline_auto/probe/attempt-1/failure-classification-v2.json"
+    },
+    "glm52_fp8__tp8__w8__tp8_pp1_dp1_ep0__phase_prefill": {
+      "gpu_memory_utilization": 0.90,
+      "reason": "The FP8 TP8 prefill probe loaded all weights and profiled 48.62 GiB of KV cache at 0.94, then FlashInfer TRTLLM FP8 MoE prepare_moe was 4.32 GiB short while allocating a 12.37 GiB workspace before any case was measured. Lowering the KV reservation to 0.90 releases about 7.13 GiB per B200 without changing the AIC candidate domain or scheduler.",
+      "latency_observations_used": false,
+      "evidence": "runs/glm52_fp8__tp8__w8__tp8_pp1_dp1_ep0__phase_prefill__be_baseline_auto/probe/attempt-2/failure-classification-v2.json"
+    },
+    "glm52_nvfp4_bf16kv__dep8__w8__tp1_pp1_dp8_ep1__phase_prefill": {
+      "gpu_memory_utilization": 0.88,
+      "reason": "The NVFP4 BF16-KV DEP8 prefill probe loaded the engine at 0.90, then FlashInfer TRTLLM NVFP4 MoE prepare_moe needed 4.87 GiB with only 2.58 GiB free before any case was measured. Lowering the KV reservation to 0.88 releases about 3.57 GiB per B200, exceeding the observed 2.29 GiB shortfall without changing the AIC candidate domain or scheduler.",
+      "latency_observations_used": false,
+      "evidence": "runs/glm52_nvfp4_bf16kv__dep8__w8__tp1_pp1_dp8_ep1__phase_prefill__be_baseline_auto/probe/attempt-1/failure-classification-v2.json"
+    },
+    "glm52_fp8__dep8__w8__tp1_pp1_dp8_ep1__phase_prefill": {
+      "gpu_memory_utilization": 0.90,
+      "reason": "The FP8 DEP8 prefill probe at 0.94 needed a 32.06 GiB allocation with only 28.78 GiB free before any case was measured. Lowering the KV reservation to 0.90 releases about 7.13 GiB per B200, exceeding the observed 3.28 GiB shortfall without changing the AIC candidate domain or scheduler.",
+      "latency_observations_used": false,
+      "evidence": "runs/glm52_fp8__dep8__w8__tp1_pp1_dp8_ep1__phase_prefill__be_baseline_auto/probe/attempt-1/failure-classification-v2.json"
+    },
+    "glm52_fp8__tep8__w8__tp8_pp1_dp1_ep1__phase_prefill": {
+      "gpu_memory_utilization": 0.90,
+      "reason": "The FP8 TEP8 prefill probe at 0.94 needed a 12.37 GiB allocation with only 8.34 GiB free before any case was measured. Lowering the KV reservation to 0.90 releases about 7.13 GiB per B200, exceeding the observed 4.03 GiB shortfall without changing the AIC candidate domain or scheduler.",
+      "latency_observations_used": false,
+      "evidence": "runs/glm52_fp8__tep8__w8__tp8_pp1_dp1_ep1__phase_prefill__be_baseline_auto/probe/attempt-1/failure-classification-v2.json"
+    },
+    "glm52_fp8__tp2pp4__w8__tp2_pp4_dp1_ep0__phase_prefill": {
+      "gpu_memory_utilization": 0.89,
+      "reason": "The FP8 TP2xPP4 prefill probe at 0.94 left only 5.90 GiB when several PP ranks each needed a 12.37 GiB MoE workspace, a 6.47 GiB shortfall before any case was measured. Lowering the KV reservation to 0.89 releases about 8.92 GiB per B200 and leaves a 2.45 GiB margin without changing the AIC candidate domain or scheduler.",
+      "latency_observations_used": false,
+      "evidence": "runs/glm52_fp8__tp2pp4__w8__tp2_pp4_dp1_ep0__phase_prefill__be_baseline_auto/probe/attempt-1/failure-classification-v2.json"
+    },
+    "glm52_fp8__tp4pp2__w8__tp4_pp2_dp1_ep0__phase_prefill": {
+      "gpu_memory_utilization": 0.90,
+      "reason": "Preventive capacity control after FP8 prefill at 0.94 produced deterministic pre-measurement workspace OOMs in TP8, TEP8, and DEP8. Reserving about 7.13 GiB per B200 at 0.90 follows the already validated FP8 TP8 fix and does not use latency labels or change the AIC domain or scheduler.",
+      "latency_observations_used": false,
+      "evidence": "config/runtime_capacity_iterations.json"
+    },
+    "glm52_fp8_bf16kv__dep8__w8__tp1_pp1_dp8_ep1__phase_prefill": {
+      "gpu_memory_utilization": 0.84,
+      "reason": "The candidate-local BF16-KV DEP8 prefill probe still failed at 0.90: a 32.06 GiB workspace had only 24.28 GiB free, a 7.78 GiB shortfall before measurement. Lowering to 0.84 releases another 10.70 GiB per B200 and leaves the candidate-local capacity scan to remove any AIC points that no longer fit.",
+      "latency_observations_used": false,
+      "evidence": "runs/glm52_fp8_bf16kv__dep8__w8__tp1_pp1_dp8_ep1__phase_prefill__be_baseline_auto/probe/attempt-1/failure-classification-v2.json"
+    },
+    "glm52_fp8_bf16kv__tep8__w8__tp8_pp1_dp1_ep1__phase_prefill": {
+      "gpu_memory_utilization": 0.90,
+      "reason": "Preventive capacity control transferred from the same FP8 weights and MoE workspace after 0.94 failed before measurement in TP8, TEP8, and DEP8. BF16 KV changes block capacity but not the need to reserve workspace outside the 0.94 KV budget.",
+      "latency_observations_used": false,
+      "evidence": "config/runtime_capacity_iterations.json"
+    },
+    "glm52_fp8_bf16kv__tp8__w8__tp8_pp1_dp1_ep0__phase_prefill": {
+      "gpu_memory_utilization": 0.90,
+      "reason": "Preventive capacity control transferred from the passing FP8 TP8 prefill repair at 0.90; the weight and MoE workspace path is unchanged while BF16 KV is capacity-filtered by the target Engine.",
+      "latency_observations_used": false,
+      "evidence": "runs/glm52_fp8__tp8__w8__tp8_pp1_dp1_ep0__phase_prefill__be_baseline_auto/accuracy/prefill-capacity-frozen/accuracy.json"
+    },
+    "glm52_fp8_bf16kv__tp2pp4__w8__tp2_pp4_dp1_ep0__phase_prefill": {
+      "gpu_memory_utilization": 0.89,
+      "reason": "Preventive capacity control transferred from the same FP8 TP2xPP4 workspace failure, where 0.94 was short by 6.47 GiB. BF16 KV is left to the candidate-local capacity scan and does not change the workspace margin calculation.",
+      "latency_observations_used": false,
+      "evidence": "runs/glm52_fp8__tp2pp4__w8__tp2_pp4_dp1_ep0__phase_prefill__be_baseline_auto/probe/attempt-1/failure-classification-v2.json"
+    },
+    "glm52_fp8_bf16kv__tp4pp2__w8__tp4_pp2_dp1_ep0__phase_prefill": {
+      "gpu_memory_utilization": 0.90,
+      "reason": "Preventive capacity control transferred from repeated same-weight FP8 prefill workspace failures at 0.94. The BF16 KV capacity domain is still discovered independently without latency labels.",
+      "latency_observations_used": false,
+      "evidence": "config/runtime_capacity_iterations.json"
+    }
+  }
+}

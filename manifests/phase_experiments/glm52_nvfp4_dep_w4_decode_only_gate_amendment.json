@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "status": "decode_only_probe_and_accuracy_passed",
+  "recorded_reason": "The earlier DEP4 gate was correct for the mixed 131072-forward-token engine envelope but too broad when propagated to a phase-specific decode-only envelope.",
+  "preserves_original_gate": "manifests/runtime_capacity_gates/glm52_nvfp4_dep_w4.json",
+  "original_failed_scope": {
+    "model_id": "glm52_nvfp4",
+    "weight_precision": "NVFP4",
+    "world_size": 4,
+    "tensor_parallel_size": 1,
+    "pipeline_parallel_size": 1,
+    "data_parallel_size": 4,
+    "expert_parallel_enabled": true,
+    "phase_scope": "mixed",
+    "max_num_batched_tokens": 131072,
+    "max_num_seqs": 1024,
+    "compile_range_endpoint": 131072
+  },
+  "failure_mechanism": {
+    "stage": "vLLM determine_available_memory profile_run dummy_run",
+    "backend_frame": "flashinfer::FP4BlockScaleLauncher::prepare_moe",
+    "requested_allocation_gib": 27.84,
+    "free_gib": 15.25,
+    "fpm_points_started": 0,
+    "evidence": "runs/glm52_nvfp4__dep__w4__tp1_pp1_dp4_ep1__be_baseline_auto/probe/attempt-1/raw/pod-logs/fpm-glm52-nvfp4-dep4-74c996-probe-a1-20260706t180843-0-previous.log"
+  },
+  "new_probe_scope": {
+    "phase_scope": "decode_only",
+    "max_num_batched_tokens": 1024,
+    "max_num_seqs": 1024,
+    "max_model_len": 131074,
+    "compile_range_endpoint": 1024,
+    "max_cudagraph_capture_size": 1024,
+    "status": "passed_with_collection_bucket_aligned_probe",
+    "capacity_eligible_aic_decode_points": 148,
+    "capacity_cancelled_aic_decode_points": 36,
+    "sampled_points": 48,
+    "heldout_points": 100,
+    "mape_pct": 3.1998481662145535,
+    "p95_ape_pct": 9.551374072796893,
+    "evidence": "reports/glm52-decode-dep4-tp2pp2-report.html"
+  },
+  "future_gate_key": [
+    "model_id",
+    "weight_precision",
+    "topology",
+    "backend_variant",
+    "phase_scope",
+    "max_num_batched_tokens",
+    "max_num_seqs",
+    "max_model_len",
+    "cudagraph_capture_sizes"
+  ],
+  "claim_boundary": "A mixed-envelope failure must not be propagated to decode-only without an independent decode-only engine probe."
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "aiconfigurator_commit": "2cd0c07f2dd8ef0efa7e3ba4cfafe04d7b087413",
+  "verified_on": "2026-07-05",
+  "consumer": "aiconfigurator.sdk.rust_engine_step.RustForwardPassPerfModel.tune_with_fpms",
+  "canonical_input": "nested list: iterations -> one Dynamo ForwardPassMetrics v1 object per attention-DP rank",
+  "units": {
+    "wall_time": "seconds",
+    "AIC_internal_tuning_target": "milliseconds after multiplying wall_time by 1000"
+  },
+  "rank_merge_semantics": {
+    "features": "load features from the rank with maximum feature load score",
+    "latency": "maximum positive wall_time across attention-DP ranks"
+  },
+  "workload_features": {
+    "prefill": ["sum_prefill_tokens"],
+    "decode": ["num_decode_requests", "sum_decode_kv_tokens"],
+    "mixed": ["sum_prefill_tokens", "sum_decode_kv_tokens"]
+  },
+  "queued_requests_used_by_AIC": false,
+  "flat_csv_or_parquet_is_direct_tuning_input": false,
+  "campaign_export_construction": "uniform explicit-case scheduled fields are reconstructed from validated aggregate coordinates; every measured per-rank wall_time is retained; worker_id and counter_id are deterministic synthetic metadata and are not AIC workload features",
+  "feature_boundary": {
+    "native_AIC_base_estimate": "uses num_prefill_requests and derives per-request fresh length, so B/S are preserved",
+    "native_correction_and_regression": "prefill correction/regression coordinates use sum_prefill_tokens only",
+    "fallback_consequence": "when native AIC compilation is unavailable, equal B*S prefill shapes are indistinguishable to the current regression model"
+  },
+  "source_files": {
+    "src/aiconfigurator/sdk/rust_engine_step.py": "e530e54f94b1431fd94400d9bd8b72bd00996db633c2a3f2d3a23ef685f04d7f",
+    "rust/aiconfigurator-core/src/fpm/metrics.rs": "1415ed9139be924e42cf883d4c074ad41f7ebb129c99e426b85ce64a7e72d718",
+    "rust/aiconfigurator-core/src/fpm/model.rs": "8176968c7ca5bb46732c4c2e81b76484c99cc58f10dcfc5198f8a8bce4f1c527"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "schema_version": 3,
+  "runtime_image": "nvcr.io/nvidia/ai-dynamo/vllm-runtime-nightly@sha256:67c4e55999cfd1f79cb5b5d59fcc20def55e6f465f819f4dbdb69c08613a6b4c",
+  "source_inventory": "inventory/runtime_source/fpm-runtime-src-20260706t034649z/inventory.json",
+  "architecture": "GlmMoeDsaForCausalLM",
+  "baseline": {
+    "prefill_attention_backend": "FLASH_ATTN_MLA",
+    "prefill_attention_implementation": "FA2",
+    "decode_attention_backend": "FLASHINFER_MLA_SPARSE",
+    "kv_cache_dtype": "fp8_e4m3",
+    "block_size": 64
+  },
+  "models": {
+    "glm52_nvfp4": {
+      "architecture": "GlmMoeDsaForCausalLM",
+      "weight_precision": "NVFP4",
+      "attention": {
+        "decode_backend": "FLASHINFER_MLA_SPARSE",
+        "prefill_backend": "FLASH_ATTN",
+        "prefill_implementation": "FA2",
+        "supported_block_sizes": [32, 64],
+        "selected_block_size": 64,
+        "required_log_markers": [
+          "Using FLASHINFER_MLA_SPARSE attention backend",
+          "Using FLASH_ATTN MLA prefill backend"
+        ]
+      },
+      "moe": {
+        "precision": "NVFP4",
+        "auto_backend_requires_runtime_observation": true,
+        "required_log_marker": "Using 'FLASHINFER_TRTLLM' NvFp4 MoE backend"
+      }
+    },
+    "glm52_fp8": {
+      "architecture": "GlmMoeDsaForCausalLM",
+      "weight_precision": "FP8",
+      "attention": {
+        "decode_backend": "FLASHINFER_MLA_SPARSE",
+        "prefill_backend": "FLASH_ATTN",
+        "prefill_implementation": "FA2",
+        "supported_block_sizes": [32, 64],
+        "selected_block_size": 64
+      },
+      "moe": {
+        "precision": "FP8",
+        "auto_backend_requires_runtime_observation": true
+      }
+    }
+  },
+  "communication": {
+    "tp_log_marker": "all-reduce backends (in dispatch order) for group 'tp:",
+    "dp_log_marker": "all-reduce backends (in dispatch order) for group 'dp:",
+    "ep_log_marker": "all-reduce backends (in dispatch order) for group 'ep:",
+    "ep_enabled_marker": "Expert parallelism is enabled."
+  },
+  "marker_aliases": {
+    "Using FLASHINFER_MLA_SPARSE attention backend": [
+      "Using AttentionBackendEnum.FLASHINFER_MLA_SPARSE backend."
+    ],
+    "Using FLASHMLA_SPARSE attention backend": [
+      "Using AttentionBackendEnum.FLASHMLA_SPARSE backend."
+    ],
+    "Fp8 MoE backend": [
+      "FP8 MoE backend"
+    ]
+  },
+  "evidence_boundary": {
+    "log_marker_proves_selection_not_accuracy": true,
+    "resolved_engine_args_must_match_requested_backend": true,
+    "fpm_is_composite_forward_latency": true,
+    "ordered_communication_dispatch_is_not_one_kernel_claim": true,
+    "profiler_required_for_kernel_boundary": true
+  }
+}

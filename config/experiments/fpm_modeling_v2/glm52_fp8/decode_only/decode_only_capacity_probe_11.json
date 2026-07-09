@@ -1,0 +1,132 @@
+{
+  "allow_runtime_capacity_filter": false,
+  "counts": {
+    "prefill": 0,
+    "decode": 11,
+    "total": 11
+  },
+  "cudagraph_capture_limit": 8192,
+  "decode_policy": "group_aware_synthetic_external_prefix_from_AIC_generation",
+  "eager_forward_token_counts": [],
+  "measured_repeats": 5,
+  "model_id": "glm52_fp8",
+  "prefill_policy": "native_vllm_requests_p0_projected_from_AIC_context",
+  "purpose": "glm52_fp8_aic_decode_only_capacity_probe_11",
+  "required_cudagraph_capture_sizes": [
+    1,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024
+  ],
+  "runtime_constraints": {
+    "max_batch_size": 1024,
+    "max_decode_prefix_length": 131072,
+    "max_fresh_tokens_per_forward": 131072,
+    "max_model_len": 131074,
+    "max_total_logical_tokens": 33554432,
+    "scheduler_block_size": 64
+  },
+  "runtime_length_derivation": {
+    "case_output_tokens": 1,
+    "derived_max_model_len": 131074,
+    "max_aic_input_tokens_per_request": 131073,
+    "model_capability_max_position_embeddings": 1048576,
+    "policy": "max_aic_candidate_prefix_plus_suffix_plus_case_output_tokens"
+  },
+  "schema_version": 1,
+  "shapes": [
+    {
+      "batch_size": 1,
+      "point_type": "decode",
+      "prefix_length": 2,
+      "suffix_length": 1
+    },
+    {
+      "batch_size": 2,
+      "point_type": "decode",
+      "prefix_length": 2,
+      "suffix_length": 1
+    },
+    {
+      "batch_size": 4,
+      "point_type": "decode",
+      "prefix_length": 2,
+      "suffix_length": 1
+    },
+    {
+      "batch_size": 8,
+      "point_type": "decode",
+      "prefix_length": 2,
+      "suffix_length": 1
+    },
+    {
+      "batch_size": 16,
+      "point_type": "decode",
+      "prefix_length": 2,
+      "suffix_length": 1
+    },
+    {
+      "batch_size": 32,
+      "point_type": "decode",
+      "prefix_length": 2,
+      "suffix_length": 1
+    },
+    {
+      "batch_size": 64,
+      "point_type": "decode",
+      "prefix_length": 2,
+      "suffix_length": 1
+    },
+    {
+      "batch_size": 128,
+      "point_type": "decode",
+      "prefix_length": 2,
+      "suffix_length": 1
+    },
+    {
+      "batch_size": 256,
+      "point_type": "decode",
+      "prefix_length": 2,
+      "suffix_length": 1
+    },
+    {
+      "batch_size": 512,
+      "point_type": "decode",
+      "prefix_length": 2,
+      "suffix_length": 1
+    },
+    {
+      "batch_size": 1024,
+      "point_type": "decode",
+      "prefix_length": 2,
+      "suffix_length": 1
+    }
+  ],
+  "source": {
+    "experiment": "glm52_fpm_modeling_v2_phase_isolated",
+    "latency_labels_used": false,
+    "prefill_past_kv_policy": "P=0",
+    "full_aic_source": "config/cases/glm52_fp8/full_static_legal.json",
+    "full_aic_sha256": "e6b55462fef2c838e78f595061250241ddff236cb2d55ffb0ecced0abb0e9eaf",
+    "sparse_design_source": "config/cases/glm52_fp8/anchors_halton_workload_maximin_96.json",
+    "sparse_design_sha256": "ae51b0d05a537604ef82709c912d7b38f68fbb4b63c8192bae857c44009845ac",
+    "role": "capacity_gate_with_complete_collection_engine_envelope"
+  },
+  "warmup_repeats": 2,
+  "engine_envelope": {
+    "phase_scope": "decode_only",
+    "max_num_batched_tokens": 1024,
+    "max_num_seqs": 1024,
+    "derived_from_case_shapes": false,
+    "derived_from_complete_phase_domain": true,
+    "complete_phase_domain_shape_count": 184,
+    "derivation": "max(B*S) scheduled fresh tokens and max(B) sequences over this frozen case list"
+  }
+}

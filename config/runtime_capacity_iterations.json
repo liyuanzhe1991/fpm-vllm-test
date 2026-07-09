@@ -1,0 +1,170 @@
+{
+  "schema_version": 1,
+  "iterations": [
+    {
+      "model_id": "glm52_nvfp4",
+      "topology": "tp4",
+      "stage": "probe",
+      "attempt": 1,
+      "run_id": "fpm-glm52-nvfp4-tp4-3ec7d4-probe-a1-20260706t163753z",
+      "status": "deterministic_capacity_failure_before_case_measurement",
+      "max_model_len": 131074,
+      "max_num_batched_tokens": 131072,
+      "gpu_memory_utilization_before": 0.94,
+      "available_kv_cache_gib": 30.89,
+      "kv_cache_token_capacity": 694967,
+      "failed_allocation_gib": 12.37,
+      "free_memory_gib_at_failure": 9.18,
+      "failure_component": "FlashInfer NVFP4 MoE prepare_moe workspace",
+      "evidence": "runs/glm52_nvfp4__tp__w4__tp4_pp1_dp1_ep0__be_baseline_auto/probe/attempt-1/raw/pod-logs/fpm-glm52-nvfp4-tp4-3ec7d4-probe-a1-20260706t163753z-0.log",
+      "decision": {
+        "gpu_memory_utilization_after": 0.90,
+        "reason": "A 0.04 reduction reserves about 7.13 GiB on a 178.34 GiB GPU, exceeding the observed 3.19 GiB allocation shortfall while retaining substantially more KV capacity than the AIC-derived 131074-token runtime requirement.",
+        "latency_observations_used": false
+      }
+    },
+    {
+      "model_id": "glm52_nvfp4",
+      "topology": "pp4_tp2_pp2",
+      "stage": "probe",
+      "attempt": 1,
+      "run_id": "fpm-glm52-nvfp4-pp4-1af10e-probe-a1-20260706t183025z",
+      "status": "deterministic_capacity_failure_before_case_measurement",
+      "max_model_len": 131074,
+      "max_num_batched_tokens": 131072,
+      "gpu_memory_utilization_before": 0.90,
+      "available_kv_cache_gib": 26.74,
+      "failed_allocation_gib": 12.37,
+      "free_memory_gib_at_failure": 12.05,
+      "failure_component": "FlashInfer NVFP4 MoE prepare_moe workspace after KV allocation",
+      "evidence": "runs/glm52_nvfp4__pp__w4__tp2_pp2_dp1_ep0__be_baseline_auto/probe/attempt-1/failure-classification-v2.json",
+      "decision": {
+        "gpu_memory_utilization_after": 0.88,
+        "reason": "A 0.02 reduction reserves about 3.57 GiB on a 178.34 GiB GPU, exceeding the observed 0.32 GiB shortfall while retaining over 23 GiB of KV capacity.",
+        "latency_observations_used": false
+      }
+    },
+    {
+      "model_id": "glm52_fp8",
+      "topology": "tp8_prefill",
+      "stage": "probe",
+      "attempt": 2,
+      "run_id": "fpm-glm52-fp8-tp88-3f47b3-probe-a2-20260707t150619z",
+      "status": "deterministic_capacity_failure_before_case_measurement",
+      "max_model_len": 131074,
+      "max_num_batched_tokens": 131072,
+      "gpu_memory_utilization_before": 0.94,
+      "available_kv_cache_gib": 48.62,
+      "kv_cache_token_capacity": 1093818,
+      "failed_allocation_gib": 12.37,
+      "free_memory_gib_at_failure": 8.05,
+      "failure_component": "FlashInfer TRTLLM FP8 MoE prepare_moe workspace after KV allocation",
+      "evidence": "runs/glm52_fp8__tp8__w8__tp8_pp1_dp1_ep0__phase_prefill__be_baseline_auto/probe/attempt-2/failure-classification-v2.json",
+      "decision": {
+        "gpu_memory_utilization_after": 0.90,
+        "reason": "A 0.04 reduction reserves about 7.13 GiB on a 178.34 GiB GPU, exceeding the observed 4.32 GiB allocation shortfall while preserving roughly 41.5 GiB of KV capacity.",
+        "latency_observations_used": false
+      }
+    },
+    {
+      "model_id": "glm52_nvfp4_bf16kv",
+      "topology": "dep8_prefill",
+      "stage": "probe",
+      "attempt": 1,
+      "run_id": "fpm-glm52-nvfp4-bf16kv-dep88-3797fc-probe-a1-2026070",
+      "status": "deterministic_capacity_failure_before_case_measurement",
+      "max_model_len": 131074,
+      "max_num_batched_tokens": 131072,
+      "gpu_memory_utilization_before": 0.90,
+      "failed_allocation_gib": 4.87,
+      "free_memory_gib_at_failure": 2.58,
+      "failure_component": "FlashInfer TRTLLM NVFP4 MoE prepare_moe workspace after KV allocation",
+      "evidence": "runs/glm52_nvfp4_bf16kv__dep8__w8__tp1_pp1_dp8_ep1__phase_prefill__be_baseline_auto/probe/attempt-1/failure-classification-v2.json",
+      "decision": {
+        "gpu_memory_utilization_after": 0.88,
+        "reason": "A 0.02 reduction reserves about 3.57 GiB on a 178.34 GiB GPU, exceeding the observed 2.29 GiB allocation shortfall.",
+        "latency_observations_used": false
+      }
+    },
+    {
+      "model_id": "glm52_fp8",
+      "topology": "dep8_prefill",
+      "stage": "probe",
+      "attempt": 1,
+      "run_id": "fpm-glm52-fp8-dep88-7b704c-probe-a1-20260707t181138z",
+      "status": "deterministic_capacity_failure_before_case_measurement",
+      "max_model_len": 131074,
+      "max_num_batched_tokens": 131072,
+      "gpu_memory_utilization_before": 0.94,
+      "failed_allocation_gib": 32.06,
+      "free_memory_gib_at_failure": 28.78,
+      "failure_component": "FP8 engine initialization workspace after KV allocation",
+      "evidence": "runs/glm52_fp8__dep8__w8__tp1_pp1_dp8_ep1__phase_prefill__be_baseline_auto/probe/attempt-1/failure-classification-v2.json",
+      "decision": {
+        "gpu_memory_utilization_after": 0.90,
+        "reason": "A 0.04 reduction reserves about 7.13 GiB on a 178.34 GiB GPU, exceeding the observed 3.28 GiB allocation shortfall.",
+        "latency_observations_used": false
+      }
+    },
+    {
+      "model_id": "glm52_fp8",
+      "topology": "tep8_prefill",
+      "stage": "probe",
+      "attempt": 1,
+      "run_id": "fpm-glm52-fp8-tep88-ed91cb-probe-a1-20260707t183710z",
+      "status": "deterministic_capacity_failure_before_case_measurement",
+      "max_model_len": 131074,
+      "max_num_batched_tokens": 131072,
+      "gpu_memory_utilization_before": 0.94,
+      "failed_allocation_gib": 12.37,
+      "free_memory_gib_at_failure": 8.34,
+      "failure_component": "FlashInfer TRTLLM FP8 MoE prepare_moe workspace after KV allocation",
+      "evidence": "runs/glm52_fp8__tep8__w8__tp8_pp1_dp1_ep1__phase_prefill__be_baseline_auto/probe/attempt-1/failure-classification-v2.json",
+      "decision": {
+        "gpu_memory_utilization_after": 0.90,
+        "reason": "A 0.04 reduction reserves about 7.13 GiB on a 178.34 GiB GPU, exceeding the observed 4.03 GiB allocation shortfall.",
+        "latency_observations_used": false
+      }
+    },
+    {
+      "model_id": "glm52_fp8",
+      "topology": "tp2pp4_prefill",
+      "stage": "probe",
+      "attempt": 1,
+      "run_id": "fpm-glm52-fp8-tp2pp48-08aaf5-probe-a1-20260707t18484",
+      "status": "deterministic_capacity_failure_before_case_measurement_with_parent_hang",
+      "max_model_len": 131074,
+      "max_num_batched_tokens": 131072,
+      "gpu_memory_utilization_before": 0.94,
+      "failed_allocation_gib": 12.37,
+      "free_memory_gib_at_failure": 5.90,
+      "failure_component": "FlashInfer TRTLLM FP8 MoE prepare_moe workspace on PP ranks after KV allocation",
+      "evidence": "runs/glm52_fp8__tp2pp4__w8__tp2_pp4_dp1_ep0__phase_prefill__be_baseline_auto/probe/attempt-1/failure-classification-v2.json",
+      "decision": {
+        "gpu_memory_utilization_after": 0.89,
+        "reason": "A 0.05 reduction reserves about 8.92 GiB on a 178.34 GiB GPU, exceeding the observed 6.47 GiB allocation shortfall with 2.45 GiB margin.",
+        "latency_observations_used": false
+      }
+    },
+    {
+      "model_id": "glm52_fp8_bf16kv",
+      "topology": "dep8_prefill",
+      "stage": "probe",
+      "attempt": 1,
+      "run_id": "fpm-glm52-fp8-bf16kv-dep88-cd5a76-probe-a1-20260707t",
+      "status": "deterministic_capacity_failure_before_case_measurement",
+      "max_model_len": 131074,
+      "max_num_batched_tokens": 131072,
+      "gpu_memory_utilization_before": 0.90,
+      "failed_allocation_gib": 32.06,
+      "free_memory_gib_at_failure": 24.28,
+      "failure_component": "FP8 DEP8 engine workspace after BF16 KV allocation",
+      "evidence": "runs/glm52_fp8_bf16kv__dep8__w8__tp1_pp1_dp8_ep1__phase_prefill__be_baseline_auto/probe/attempt-1/failure-classification-v2.json",
+      "decision": {
+        "gpu_memory_utilization_after": 0.84,
+        "reason": "A 0.06 reduction from 0.90 reserves about 10.70 GiB on a 178.34 GiB GPU, exceeding the observed 7.78 GiB allocation shortfall.",
+        "latency_observations_used": false
+      }
+    }
+  ]
+}

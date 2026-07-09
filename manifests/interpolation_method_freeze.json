@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "status": "frozen_before_validation_artifact_access",
+  "frozen_at_utc": "2026-07-06T17:15:56Z",
+  "candidate_id": "glm52_nvfp4__tp__w4__tp4_pp1_dp1_ep0__be_baseline_auto",
+  "sampler": "anchors_halton_workload_maximin",
+  "predictor": "workload_log_latency_local_quadratic12",
+  "predictor_contract": {
+    "neighbor_count": 12,
+    "coordinate": [
+      "normalized_log_batch",
+      "normalized_log_length",
+      "normalized_log_batch_times_length"
+    ],
+    "fit": "target_centered_quadratic_log_latency",
+    "weight": "inverse_euclidean_distance",
+    "non_intercept_ridge": 0.001,
+    "latency_labels_used_for_selection_or_freeze": false
+  },
+  "acceptance": {
+    "mape_pct_lt": 10.0,
+    "p95_ape_pct_lt": 30.0,
+    "median_ape_is_diagnostic_only": true,
+    "minimum_heldout_per_phase": 32
+  },
+  "sources": {
+    "analysis": {
+      "path": "src/fpm_campaign/analysis.py",
+      "sha256": "9af6c87a21c267e3d6e2d853e15448f818f8b5a43b96c7e8a4e93947dddcedcf"
+    },
+    "campaign": {
+      "path": "config/campaign.json",
+      "sha256": "f95ed0e1995661986def2c3fb02583c8c9760069f640421fa177d241695b607a"
+    },
+    "aic_selection": {
+      "path": "config/proposals/glm52_aic_vllm_dsa_anchor_halton_maximin_96.json",
+      "sha256": "c598b8cf7c17c68bd2219dfac90fd42c666b50e5cdfb157e6ef74e7569125292"
+    },
+    "capacity_repaired_training": {
+      "path": "derived/glm52_nvfp4__tp__w4__tp4_pp1_dp1_ep0__be_baseline_auto/capacity-design/attempt-2/capacity_repaired_sparse_96.json",
+      "sha256": "7c9d10b4f1aae5bb76380ceb0f5ccaf89baeda3d46316946cc72b6e161d4fa5b"
+    },
+    "capacity_eligible_heldout_coordinates": {
+      "path": "derived/glm52_nvfp4__tp__w4__tp4_pp1_dp1_ep0__be_baseline_auto/capacity-design/attempt-2/capacity_eligible_heldout_174.json",
+      "sha256": "a2a26bc8ca5e3626e213749e45f5d71f054c07a8891b57dba4a74aa6390fac28"
+    }
+  },
+  "validation_label_access_at_freeze": "none; held-out run was active and its result artifact had not been downloaded"
+}

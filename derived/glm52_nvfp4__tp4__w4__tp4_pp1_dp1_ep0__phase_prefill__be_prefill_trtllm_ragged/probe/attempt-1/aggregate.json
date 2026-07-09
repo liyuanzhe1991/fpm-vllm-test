@@ -1,0 +1,182 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-07-07T13:37:30.112364+00:00",
+  "run_id": "fpm-glm52-nvfp4-tp44-4a8a9f-probe-a1-20260707t133011",
+  "candidate_id": "glm52_nvfp4__tp4__w4__tp4_pp1_dp1_ep0__phase_prefill__be_prefill_trtllm_ragged",
+  "stage": "probe",
+  "timing_boundary": "Dynamo scheduler schedule-to-update_from_output engine wall time",
+  "topology_aggregation": "maximum DP-rank wall time at each measured repeat, then summary over repeat maxima",
+  "topology": {
+    "world_size": 4,
+    "tensor_parallel_size": 4,
+    "pipeline_parallel_size": 1,
+    "data_parallel_size": 1,
+    "expert_parallel_enabled": false,
+    "nodes": 1,
+    "gpus_per_node": 4
+  },
+  "source": {
+    "case_config": {
+      "path": "/Users/yuanzhe/Desktop/codex_workspace/fpm/campaigns/glm52_aic_fpm_b200_nvfp4_fp8_w4_w8_w16_20260707/config/experiments/fpm_modeling_v2/runtime_capacity/glm52_nvfp4/tp4/w4/prefill/prefill_trtllm_ragged/prefill_capacity_discovery_probe.json",
+      "sha256": "ea0ee4a6df7c65fbaa6b54477719f6c2627ba3aeac18dbad012f92528e036504"
+    },
+    "run_spec": {
+      "path": "/Users/yuanzhe/Desktop/codex_workspace/fpm/campaigns/glm52_aic_fpm_b200_nvfp4_fp8_w4_w8_w16_20260707/runs/glm52_nvfp4__tp4__w4__tp4_pp1_dp1_ep0__phase_prefill__be_prefill_trtllm_ragged/probe/attempt-1/control/run-spec.json",
+      "sha256": "28d5e4f18e8ff9bf4e3d72cac00dc47c09b73c50aae8eeb4d403613e4c92dd75"
+    },
+    "benchmarks": [
+      {
+        "dp_rank": 0,
+        "path": "/Users/yuanzhe/Desktop/codex_workspace/fpm/campaigns/glm52_aic_fpm_b200_nvfp4_fp8_w4_w8_w16_20260707/runs/glm52_nvfp4__tp4__w4__tp4_pp1_dp1_ep0__phase_prefill__be_prefill_trtllm_ragged/probe/attempt-1/raw/artifacts/benchmark.json",
+        "sha256": "f12b15da82f261ebc3af8b55d09e93ad1f455d6b86d9e3c2a6f2c29a1165cfc4",
+        "verdict": {
+          "dp_rank": 0,
+          "requested_points": 3,
+          "measured_points": 3,
+          "cancelled_points": 0,
+          "measured_observations": 15,
+          "decode_allocation_checks": 0,
+          "available_physical_blocks": 8245
+        }
+      }
+    ]
+  },
+  "requested_counts": {
+    "prefill": 3,
+    "decode": 0,
+    "total": 3
+  },
+  "measured_point_count": 3,
+  "cancelled_points": [],
+  "measurement_quality": {
+    "high_cv_point_count": 0,
+    "by_phase": {
+      "prefill": {
+        "points": 3,
+        "high_cv_points": 0,
+        "high_cv_fraction": 0.0
+      },
+      "decode": {
+        "points": 0,
+        "high_cv_points": 0,
+        "high_cv_fraction": NaN
+      }
+    }
+  },
+  "results": [
+    {
+      "point": {
+        "point_type": "prefill",
+        "local_batch_size": 1,
+        "global_batch_size": 1,
+        "suffix_length": 1,
+        "prefix_length": 0
+      },
+      "topology_wall_times_seconds": [
+        0.010035204235464334,
+        0.009975285734981298,
+        0.009978716727346182,
+        0.010010579135268927,
+        0.01003820775076747
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.009975285734981298,
+        "median_seconds": 0.010010579135268927,
+        "mean_seconds": 0.010007598716765643,
+        "max_seconds": 0.01003820775076747,
+        "std_seconds": 2.678118228990174e-05,
+        "cv_percent": 0.2676084747986094
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.010035204235464334,
+          0.009975285734981298,
+          0.009978716727346182,
+          0.010010579135268927,
+          0.01003820775076747
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.010010579135268927
+      },
+      "rank_median_skew_pct": 0.0
+    },
+    {
+      "point": {
+        "point_type": "prefill",
+        "local_batch_size": 8,
+        "global_batch_size": 8,
+        "suffix_length": 32,
+        "prefix_length": 0
+      },
+      "topology_wall_times_seconds": [
+        0.02252719411626458,
+        0.022292479407042265,
+        0.022263618651777506,
+        0.022243664134293795,
+        0.022223804146051407
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 0.022223804146051407,
+        "median_seconds": 0.022263618651777506,
+        "mean_seconds": 0.02231015209108591,
+        "max_seconds": 0.02252719411626458,
+        "std_seconds": 0.00011087068272443024,
+        "cv_percent": 0.4969517118116329
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          0.02252719411626458,
+          0.022292479407042265,
+          0.022263618651777506,
+          0.022243664134293795,
+          0.022223804146051407
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 0.022263618651777506
+      },
+      "rank_median_skew_pct": 0.0
+    },
+    {
+      "point": {
+        "point_type": "prefill",
+        "local_batch_size": 256,
+        "global_batch_size": 256,
+        "suffix_length": 512,
+        "prefix_length": 0
+      },
+      "topology_wall_times_seconds": [
+        3.5076378230005503,
+        3.514990733936429,
+        3.511441256850958,
+        3.510679088998586,
+        3.5230990699492395
+      ],
+      "topology_stats": {
+        "count": 5,
+        "min_seconds": 3.5076378230005503,
+        "median_seconds": 3.511441256850958,
+        "mean_seconds": 3.5135695945471523,
+        "max_seconds": 3.5230990699492395,
+        "std_seconds": 0.005308508188919958,
+        "cv_percent": 0.15108589843099854
+      },
+      "rank_wall_times_seconds": {
+        "0": [
+          3.5076378230005503,
+          3.514990733936429,
+          3.511441256850958,
+          3.510679088998586,
+          3.5230990699492395
+        ]
+      },
+      "rank_median_seconds": {
+        "0": 3.511441256850958
+      },
+      "rank_median_skew_pct": 0.0
+    }
+  ]
+}

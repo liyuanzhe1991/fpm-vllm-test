@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-07-05",
+  "runtime_image": "nvcr.io/nvidia/ai-dynamo/vllm-runtime-nightly@sha256:67c4e55999cfd1f79cb5b5d59fcc20def55e6f465f819f4dbdb69c08613a6b4c",
+  "status": "adapter_signatures_match_pinned_runtime",
+  "base_scheduler_mro": [
+    "dynamo.vllm.instrumented_scheduler.InstrumentedScheduler",
+    "vllm.v1.core.sched.async_scheduler.AsyncScheduler",
+    "vllm.v1.core.sched.scheduler.Scheduler"
+  ],
+  "required_interfaces": {
+    "InstrumentedScheduler.__init__": "(vllm_config, kv_cache_config, structured_output_manager, block_size, **kwargs)",
+    "InstrumentedScheduler._bench_inject_prefill": "(prompt_len, max_tokens, n=1)",
+    "KVCacheManager.allocate_slots": "supports num_external_computed_tokens, delay_cache_blocks, and has_scheduled_reqs",
+    "NewRequestData": "supports block_ids, num_computed_tokens, and prefill_token_ids",
+    "SchedulerOutput": "supports new_block_ids_to_zero and connector metadata"
+  },
+  "source_files": {
+    "/usr/local/lib/python3.12/dist-packages/dynamo/vllm/instrumented_scheduler.py": "c23b9c2fc321bc6f49001eb8a0c8492ab5759fb5ec154942dfe368fb2b3699ce",
+    "/usr/local/lib/python3.12/dist-packages/vllm/v1/core/kv_cache_manager.py": "2e91e77f84dfd9d4bed79f50392be72559207f54e845a3d3402baf88dc529320",
+    "/usr/local/lib/python3.12/dist-packages/vllm/v1/core/sched/output.py": "f2816589726053556dc6eef90e09b901c51f1e08ba41c9b79106d9f4acb89f6d",
+    "/usr/local/lib/python3.12/dist-packages/vllm/v1/request.py": "06b1c6ad3cc0223c2036b4a2e317868fa4988391b4b024bc5e5f54672b7d2c80",
+    "/usr/local/lib/python3.12/dist-packages/vllm/model_executor/layers/fused_moe/config.py": "dbb83992fc5cc99a29b5112c3f4aabac30bf2959201529e2fb76f32c0c2d069a",
+    "/usr/local/lib/python3.12/dist-packages/vllm/model_executor/layers/fused_moe/expert_map_manager.py": "308c00f63fcb6f44518ec3a56d8f902c7bba75928c2e3aea30fbe1f3f473973b"
+  },
+  "remaining_gate": "Only an actual GPU probe can validate model load, KV capacity, backend execution, and emitted FPM cardinality."
+}

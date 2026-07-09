@@ -1,0 +1,189 @@
+{
+  "schema_version": 1,
+  "experiment_id": "glm52-nvfp4-decode-only-dep4-vs-tp2pp2-w4-b200-20260707",
+  "status": "passed",
+  "objective": "Validate whether a decode-derived 1024-token engine envelope makes four-GPU DEP viable and collect a phase-aligned TP2PP2 control.",
+  "model": {
+    "model_id": "glm52_nvfp4",
+    "weights": "NVFP4",
+    "kv_cache": "fp8_e4m3",
+    "gpu": "NVIDIA B200",
+    "world_size": 4
+  },
+  "candidates": [
+    {
+      "role": "target",
+      "candidate_id": "glm52_nvfp4__dep__w4__tp1_pp1_dp4_ep1__be_baseline_auto",
+      "topology": "TP1/PP1/DP4/EP-on"
+    },
+    {
+      "role": "phase_aligned_control",
+      "candidate_id": "glm52_nvfp4__pp__w4__tp2_pp2_dp1_ep0__be_baseline_auto",
+      "topology": "TP2/PP2/DP1/EP-off"
+    }
+  ],
+  "phase_scope": "decode_only",
+  "engine_envelope": {
+    "derivation": "max_num_batched_tokens=max(B*S)=max(B)=1024 for decode S=1; max_num_seqs=max(B)=1024",
+    "max_num_batched_tokens": 1024,
+    "max_num_seqs": 1024,
+    "max_model_len": 131074,
+    "cudagraph_sizes_from_case_forward_tokens_only": true,
+    "max_cudagraph_capture_size": 1024,
+    "campaign_cudagraph_capture_limit": 8192
+  },
+  "point_design": {
+    "aic_decode_candidate_count": 184,
+    "initial_sparse_count": 48,
+    "method": "AIC decode coordinates then anchor plus Halton plus workload maximin",
+    "capacity_backfill": "role-preserving and geometry-aware without latency labels",
+    "smoke_probe_points": [
+      [1, 2],
+      [16, 32],
+      [1024, 2]
+    ],
+    "capacity_probe": "11 AIC Decode points at P=2, one per B/CUDAGraph bucket from 1 through 1024",
+    "capacity_probe_capture_sizes": [1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024],
+    "case_manifest": "config/phase_experiments/glm52_nvfp4/decode_only/manifest.json"
+  },
+  "stage_gates": [
+    "local_config_and_run_spec_validation",
+    "cluster_preflight_with_cleanup_contract",
+    "engine_initialization_and_three_decode_forward_smoke_probe",
+    "collection_bucket_aligned_engine_probe_and_184_point_decode_KV_capacity_scan",
+    "capacity repair to 48 sparse points",
+    "sparse collection",
+    "heldout collection",
+    "frozen statistical interpolation accuracy"
+  ],
+  "acceptance": {
+    "mape_pct_lt": 10.0,
+    "p95_ape_pct_lt": 30.0,
+    "measurement_high_cv_fraction_lte": 0.05
+  },
+  "latency_labels_used_for_selection": false,
+  "attempt_history": [
+    {
+      "candidate_id": "glm52_nvfp4__dep__w4__tp1_pp1_dp4_ep1__be_baseline_auto",
+      "stage": "decode_probe",
+      "attempt": 1,
+      "result": "failed_before_engine_initialization",
+      "root_cause": "max_cudagraph_capture_size was 8192 while the largest explicit decode-only capture size was 1024; vLLM configuration validation requires equality",
+      "oom": false,
+      "cleanup_verified": true
+    },
+    {
+      "candidate_id": "glm52_nvfp4__dep__w4__tp1_pp1_dp4_ep1__be_baseline_auto",
+      "stage": "decode_probe",
+      "attempt": 2,
+      "result": "passed_three_point_smoke",
+      "elapsed_seconds": 254.008494,
+      "cleanup_verified": true
+    },
+    {
+      "candidate_id": "glm52_nvfp4__dep__w4__tp1_pp1_dp4_ep1__be_baseline_auto",
+      "stage": "decode_sparse",
+      "attempt": 1,
+      "result": "failed_before_measurement",
+      "root_cause": "three-bucket probe overestimated KV capacity relative to the eleven-bucket collection engine; B=256 P=2048 required 8448 blocks but only 8426 were free",
+      "oom": false,
+      "cleanup_verified": true
+    },
+    {
+      "candidate_id": "glm52_nvfp4__dep__w4__tp1_pp1_dp4_ep1__be_baseline_auto",
+      "stage": "decode_probe",
+      "attempt": 3,
+      "result": "passed_collection_bucket_aligned_capacity_probe",
+      "elapsed_seconds": 264.208872,
+      "aic_candidate": 184,
+      "capacity_eligible": 148,
+      "capacity_cancelled": 36,
+      "cleanup_verified": true
+    },
+    {
+      "candidate_id": "glm52_nvfp4__dep__w4__tp1_pp1_dp4_ep1__be_baseline_auto",
+      "stage": "decode_sparse",
+      "attempt": 2,
+      "result": "passed_48_of_48",
+      "elapsed_seconds": 289.2136,
+      "cleanup_verified": true
+    },
+    {
+      "candidate_id": "glm52_nvfp4__dep__w4__tp1_pp1_dp4_ep1__be_baseline_auto",
+      "stage": "decode_audit",
+      "attempt": 1,
+      "result": "passed_100_of_100",
+      "elapsed_seconds": 304.128449,
+      "cleanup_verified": true
+    },
+    {
+      "candidate_id": "glm52_nvfp4__pp__w4__tp2_pp2_dp1_ep0__be_baseline_auto",
+      "stage": "decode_probe",
+      "attempt": 1,
+      "result": "passed_three_point_smoke",
+      "elapsed_seconds": 288.768142,
+      "cleanup_verified": true
+    },
+    {
+      "candidate_id": "glm52_nvfp4__pp__w4__tp2_pp2_dp1_ep0__be_baseline_auto",
+      "stage": "decode_probe",
+      "attempt": 2,
+      "result": "passed_collection_bucket_aligned_capacity_probe",
+      "elapsed_seconds": 298.535495,
+      "aic_candidate": 184,
+      "capacity_eligible": 159,
+      "capacity_cancelled": 25,
+      "cleanup_verified": true
+    },
+    {
+      "candidate_id": "glm52_nvfp4__pp__w4__tp2_pp2_dp1_ep0__be_baseline_auto",
+      "stage": "decode_sparse",
+      "attempt": 1,
+      "result": "passed_48_of_48",
+      "elapsed_seconds": 308.711061,
+      "cleanup_verified": true
+    },
+    {
+      "candidate_id": "glm52_nvfp4__pp__w4__tp2_pp2_dp1_ep0__be_baseline_auto",
+      "stage": "decode_audit",
+      "attempt": 1,
+      "result": "passed_111_of_111",
+      "elapsed_seconds": 318.891445,
+      "cleanup_verified": true
+    }
+  ],
+  "results": {
+    "dep4": {
+      "topology": "TP1/PP1/DP4/EP-on",
+      "backend_variant": "baseline_auto",
+      "decode_attention_backend": "FLASHINFER_MLA_SPARSE",
+      "moe_backend": "FLASHINFER_TRTLLM",
+      "sampled": 48,
+      "heldout": 100,
+      "mape_pct": 3.1998481662145535,
+      "p95_ape_pct": 9.551374072796893,
+      "max_ape_pct": 17.217166202893953,
+      "formal_collection_seconds": 857.550921,
+      "status": "passed"
+    },
+    "tp2pp2": {
+      "topology": "TP2/PP2/DP1/EP-off",
+      "backend_variant": "baseline_auto",
+      "decode_attention_backend": "FLASHINFER_MLA_SPARSE",
+      "moe_backend": "FLASHINFER_TRTLLM",
+      "sampled": 48,
+      "heldout": 111,
+      "mape_pct": 6.044386154758444,
+      "p95_ape_pct": 16.921221065682033,
+      "max_ape_pct": 22.508203645601583,
+      "formal_collection_seconds": 926.138001,
+      "status": "passed"
+    },
+    "formal_collection_total_seconds": 1783.688922,
+    "formal_collection_definition": "collection-bucket-aligned capacity probe plus sparse plus heldout",
+    "report": "reports/glm52-decode-dep4-tp2pp2-report.html",
+    "summary": "reports/glm52-decode-dep4-tp2pp2-summary.json"
+  },
+  "claim_boundary": "Decode-only success does not invalidate the recorded mixed prefill+decode 131072-forward-token DEP4 initialization OOM.",
+  "cleanup": "Every run uses the existing run-id-labelled execute_stage trap and must end with zero owned resources."
+}

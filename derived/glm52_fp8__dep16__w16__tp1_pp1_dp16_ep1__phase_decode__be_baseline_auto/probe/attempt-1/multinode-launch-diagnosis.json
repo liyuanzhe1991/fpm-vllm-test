@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "status": "failed_before_worker_creation",
+  "classification": "multinode_worker_revision_label_too_long",
+  "run_id": "fpm-glm52-fp8-dep1616-b138c0-probe-a1-20260708t07311",
+  "candidate_id": "glm52_fp8__dep16__w16__tp1_pp1_dp16_ep1__phase_decode__be_baseline_auto",
+  "stage": "probe",
+  "attempt_id": "attempt-1",
+  "observed_pod_count": 1,
+  "expected_pod_count": 2,
+  "root_cause": "LeaderWorkerSet appended -0- plus a 10-character revision hash to the 52-character run ID, producing a 65-character controller-revision label that Kubernetes rejected.",
+  "failed_derived_label_length": 65,
+  "kubernetes_label_limit": 63,
+  "evidence": {
+    "path": "runs/glm52_fp8__dep16__w16__tp1_pp1_dp16_ep1__phase_decode__be_baseline_auto/probe/attempt-1/raw/fpm-glm52-fp8-dep1616-b138c0-probe-a1-20260708t07311-0-events.json",
+    "sha256": "cd92c3565b11cb0c4ac94e2d35b38641ce43d72962ee33088889714d428499fe",
+    "reason": "FailedCreate",
+    "event_time_utc": "2026-07-08T08:10:41Z"
+  },
+  "remediation": {
+    "file": "scripts/run_candidate_stage.sh",
+    "old_max_run_id_length": 52,
+    "new_max_run_id_length": 50,
+    "derived_label_length_formula": "50 + 3 + 10 = 63",
+    "scheduler_modified": false
+  },
+  "cleanup_verified": true,
+  "retry_recommended": true
+}

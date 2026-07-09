@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "campaign_id": "glm52-aic-fpm-nvfp4-fp8-w4-w8-w16-b200-20260707",
+  "created_at": "2026-07-07T00:00:00+08:00",
+  "scope": {
+    "models": ["glm52_nvfp4", "glm52_fp8"],
+    "world_sizes": [4, 8, 16],
+    "world_size_16_in_scope": true,
+    "claims": [
+      "backend_capability",
+      "numerical_correctness",
+      "fpm_interpolation_accuracy",
+      "profiler_kernel_boundary"
+    ]
+  },
+  "cluster": {
+    "teleport_proxy": "nv-prd-dgxc.teleport.sh:443",
+    "kubernetes_cluster": "dynamo-nscale-dev-cluster",
+    "namespace": "yuanli-aic",
+    "model_cache_claim": "shared-model-cache",
+    "pull_secret_source_namespace": "sungsooh-dsv4",
+    "pull_secret_source_name": "nvcr-pull",
+    "gpu_product_label": "NVIDIA-B200",
+    "gpu_memory_bytes": 193273528320,
+    "gpus_per_full_node": 8
+  },
+  "runtime": {
+    "image": "nvcr.io/nvidia/ai-dynamo/vllm-runtime-nightly@sha256:67c4e55999cfd1f79cb5b5d59fcc20def55e6f465f819f4dbdb69c08613a6b4c",
+    "observed_tag": "nvcr.io/nvidia/ai-dynamo/vllm-runtime-nightly:20260701-5245c0f",
+    "vllm_version": "0.24.0",
+    "max_batch_size": 1024,
+    "max_fresh_tokens_per_forward": 131072,
+    "max_total_logical_tokens": 33554432,
+    "max_model_len_policy": "max_aic_candidate_prefix_plus_suffix_plus_case_output_tokens",
+    "case_output_tokens": 1,
+    "scheduler_block_size": 256,
+    "gpu_memory_utilization": 0.93,
+    "warmup_repeats": 2,
+    "measured_repeats": 5,
+    "point_cv_rerun_threshold_pct": 10.0,
+    "phase_high_cv_failure_fraction": 0.05,
+    "benchmark_timeout_seconds": 7200,
+    "stage_controller_timeout_seconds": 7800,
+    "piecewise_cudagraph": {
+      "mode": "FULL_AND_PIECEWISE",
+      "max_capture_size": 8192,
+      "capture_sizes": [1, 2, 4, 8, 10, 16, 32, 64, 128, 256, 512, 1024, 1536, 2048, 3072, 4096, 6144, 8192]
+    }
+  },
+  "matrix": {
+    "world_sizes": [4, 8, 16],
+    "core_modes": ["tp", "tep", "dep"],
+    "pp_preference": [2],
+    "pp_max_representatives_per_model_world": 1,
+    "backend_variants_path": "config/backend_variants.json",
+    "design": "one_backend_axis_at_a_time_across_every_eligible_topology_with_explicit_baseline"
+  },
+  "gates": {
+    "static_device_memory_fraction": 0.93,
+    "probe_points": 10,
+    "infra_retries": 1,
+    "minimum_heldout_per_phase": 32,
+    "unexpected_runtime_cancellation_is_incomplete": false,
+    "require_no_backend_fallback": true,
+    "require_profiler_before_full_collection": true
+  },
+  "correctness": {
+    "reference_repeats": 3,
+    "max_tokens": 4,
+    "top_logprobs": 20,
+    "tolerance_policy": "freeze_from_reference_repeatability_before_candidate_outputs",
+    "require_finite_outputs": true
+  },
+  "accuracy": {
+    "mape_pct_lt": 10.0,
+    "p95_ape_pct_lt": 30.0,
+    "median_ape_reported_as_diagnostic": true,
+    "primary_sampler": "anchors_halton_workload_maximin",
+    "primary_predictor": "workload_log_latency_local_quadratic12",
+    "comparison_predictors": [
+      "workload_log_latency_idw4",
+      "raw_latency_idw4",
+      "regime_aware_log_latency_idw4"
+    ]
+  },
+  "sampling": {
+    "source": "GlmMoeDsaForCausalLM_vllm_DSA_emitted_cases",
+    "latency_labels_allowed_for_selection": false,
+    "maximum_budget_fraction": 0.5,
+    "fixed_32_plus_36": false,
+    "same_frozen_points_across_backends_within_topology": true,
+    "successful_points_are_backfilled_to_budget": true,
+    "prefill_past_kv_policy": "project_AIC_context_P_to_zero"
+  },
+  "profiling": {
+    "primary": "nsight_systems",
+    "fallback": "torch_profiler_with_nvtx",
+    "runtime_image_contains_nsys": false,
+    "nsight_operator_injection_requires_preflight": true
+  }
+}
